@@ -1,0 +1,25 @@
+{
+  "id": "campus-square",
+  "purpose": "Fixes the campus sticker art in the same way as the poster art.",
+  "size": "1024x1024",
+  "candidates": 2,
+  "background": "opaque",
+  "references": [
+    {
+      "file": "refs/campus-square.png",
+      "role": "THE PICTURE TO EDIT. Keep all of it except the fixes listed under OBJECTS."
+    }
+  ],
+  "prompt": {
+    "use": "An edit of an existing illustration for a printed THD Room Finder poster or sticker, fixing its mistakes.",
+    "scene": "Image 1, unchanged except for the fixes below.",
+    "objects": [
+      "FIX: exactly three buildings keep their teal roofs: the long bar in the middle row, the small block left of centre and the long low building at the bottom right; every other teal roof becomes a light grey flat roof with a few solar panels and small roof units, like the grey roofs already in the picture",
+      "FIX: every building gets regular rows of windows on its facades, in the same soft manner as the window strips already on the two long bars",
+      "FIX: the square building with the inner courtyard keeps its shape, but the courtyard becomes a small green yard with two trees instead of teal water",
+      "FIX: people stay few and small and walk on the paths, in proportion to the doors and trees",
+      "FIX: the ground no longer ends in a hard cut: the lawns, paths and trees at the lower edge of the campus thin out and fade softly into the pale lavender light"
+    ],
+    "composition": "Keep the campus exactly where it is in image 1, and keep the calm pale lavender area in the lower part empty: a white card is placed there."
+  }
+}

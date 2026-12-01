@@ -1,0 +1,28 @@
+{
+  "id": "campus-simple",
+  "purpose": "The October campus poster art, kept as simple as it is, with its invented buildings replaced by simple masses laid out like the real campus on the app's map.",
+  "size": "1024x1536",
+  "candidates": 3,
+  "background": "opaque",
+  "references": [
+    {
+      "file": "refs/campus-vertical.png",
+      "role": "THE PICTURE TO EDIT. Keep its simplicity, soft painted manner, light, palette, camera angle, trees, lawns, paths, tiny people, the pond, and the calm pale lavender lower part. Only its buildings change."
+    },
+    {
+      "file": "refs/app-campus-map.png",
+      "role": "THE BUILDING LAYOUT ONLY. Which buildings exist, their footprints and how they sit relative to each other, and which roofs are teal. Do NOT copy its letters, icons, outlines, flat map colours or its camera angle."
+    }
+  ],
+  "prompt": {
+    "use": "An edit of an existing illustration for a printed THD Room Finder poster: same picture, same simplicity, correct buildings.",
+    "scene": "Image 1, unchanged except that its buildings are replaced by the campus of image 2, drawn as simply as the buildings in image 1 are drawn now: clean blocks with flat roofs, a few roof units and rows of small windows, no extra detail.",
+    "objects": [
+      "FIX: the buildings follow image 2: two long parallel four-storey bars with a paved square between them, short blocks closing the square at both ends, a small pavilion in the square, a group of five separate cube buildings beside them, and at the lower right a courtyard ring of wings with a long slab in front of it; no other buildings",
+      "FIX: colours kept simple and true: the long bars and their end blocks soft salmon-pink, the five cubes dark slate grey, the courtyard ring and the slab off-white",
+      "FIX: a roof is soft teal exactly where it is teal in image 2; every other roof is light grey",
+      "FIX: the ground no longer ends in a hard edge: lawns and trees below the buildings thin out and fade softly into the pale lavender, with no half-transparent trees or people in the fade"
+    ],
+    "composition": "Keep the campus in the upper part of the frame, from about 3 to 55 percent of the height, at the camera angle of image 1. Below that only calm, even pale lavender, because a headline and a white card are placed there."
+  }
+}

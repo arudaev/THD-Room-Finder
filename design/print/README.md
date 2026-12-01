@@ -35,21 +35,11 @@ in its `COPY` table.
 
 ## The illustrations
 
-Made with OpenAI `gpt-image-2` (image edit, quality high) in the style of
-the website's hero art, with the app screenshots as layout references. The
-model only paints the scene; all text and the QR code are added by
-`compose.py`, because image models garble both.
-
-- **Campus** (`website/assets/hero-day.webp` + `screen-map-light.webp`):
-  a stylised isometric bird's-eye view of the campus laid out like the app's
-  map, long flat-roofed buildings with glowing teal-green roofs where rooms
-  are free, trees, a pond, tiny students; the lower ~40 % fades into calm
-  pale lavender for the text.
-- **Focus** (`hero-day.webp` + `screen-profile-light.webp`): a sunlit
-  classroom, one student at a desk with laptop, book and mug, a glowing grid
-  of purple rounded squares on the wall like the focus graph; calm floor in
-  the lower ~40 %. A second edit turned the student into a flat, soft
-  cool-grey silhouette (about `#9AA0A8`, no shading or detail), matching the
-  silhouettes in the batch illustration.
-
-Every prompt also asked for no text, letters, logos, UI or QR codes.
+First made in October 2026 with OpenAI `gpt-image-2` in the style of the
+website's hero art, with the app screenshots as layout references. In
+December 2026 they were edited with `gpt-image-2.6-sunburst` through
+[`forge/`](forge/README.md): the campus buildings now follow the app's
+campus map, as simple masses with teal roofs where rooms are free; the
+focus art has a painted student and furniture that stands. The model only
+paints the scene; all text and the QR code are added by `compose.py`,
+because image models garble both.

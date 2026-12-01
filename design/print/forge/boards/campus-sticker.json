@@ -1,0 +1,22 @@
+{
+  "id": "campus-sticker",
+  "purpose": "The campus sticker art: the same approved campus picture as the poster, recomposed square.",
+  "size": "1024x1024",
+  "candidates": 2,
+  "background": "opaque",
+  "references": [
+    {
+      "file": "refs/campus-simple.png",
+      "role": "THE PICTURE. The approved campus poster art. Keep every building, roof colour, tree, path, the pond and the style exactly as they are."
+    }
+  ],
+  "prompt": {
+    "use": "Art for a 10 cm square sticker for THD Room Finder, matching the poster.",
+    "scene": "Image 1, the same campus seen the same way, recomposed into a square frame.",
+    "objects": [
+      "FIX: the whole campus of image 1, every building as it is, scaled down to fit the width of the square with a little lawn and trees around it",
+      "FIX: nothing added, nothing removed, no building changed"
+    ],
+    "composition": "Square frame. The campus fills the upper part, from about 3 to 52 percent of the height. Below that the lawn fades softly into calm, even pale lavender to the bottom edge, because a white card is placed there."
+  }
+}

@@ -86,11 +86,21 @@ def brand(base, d, xy, h):
     base.alpha_composite(ic, (x, y))
     d.text((x + int(h * 1.25), y + h // 2), 'THD Room Finder', font=font(SEMI, int(h * 0.62)), fill=NAVY, anchor='lm')
 
-def art(name, w, h):
+def art(name, w, h, shift=0.0):
+    # shift moves the picture up by that share of its height, so what sits low
+    # in the art clears the headline; the gap at the bottom is the fade colour.
     a = Image.open(os.path.join(ART, name)).convert('RGBA')
     s = w / a.width
     a = a.resize((w, int(a.height * s)), Image.LANCZOS)
+    top = int(a.height * shift)
+    if top:
+        bottom = a.getpixel((w // 2, a.height - 1))
+        moved = Image.new('RGBA', (w, a.height), bottom)
+        moved.paste(a.crop((0, top, w, a.height)), (0, 0))
+        a = moved
     return a.crop((0, 0, w, h)) if a.height >= h else a.resize((w, h), Image.LANCZOS)
+
+SHIFT = {'campus': 0.09}  # the campus art's lowest building would sit under the headline
 
 COPY = {
     'campus': dict(
@@ -108,7 +118,7 @@ COPY = {
 
 def poster(kind):
     W, H = 2480, 3508  # A4 at 300 dpi; scales cleanly to A3 and A2
-    base = art(f'{kind}-vertical.webp', W, H)
+    base = art(f'{kind}-vertical.webp', W, H, SHIFT.get(kind, 0.0))
     d = ImageDraw.Draw(base)
     c = COPY[kind]; M = 170
     blocks = [  # (text, font, colour, line gap, space after)

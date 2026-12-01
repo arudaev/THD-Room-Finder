@@ -1,0 +1,16 @@
+{
+  "name": "thd-room-finder-poster-forge",
+  "private": true,
+  "type": "module",
+  "description": "Poster art for THD Room Finder, made as edits of real references.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "draw": "node forge.mjs draw",
+    "sheet": "node forge.mjs sheet",
+    "approve": "node forge.mjs approve",
+    "check": "node forge.mjs check"
+  },
+  "dependencies": {
+    "sharp": "^0.34.0"
+  }
+}

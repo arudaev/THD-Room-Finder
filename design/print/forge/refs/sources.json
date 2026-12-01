@@ -1,0 +1,44 @@
+{
+  "refs/campus-vertical.png": {
+    "title": "The original October campus poster art (design/print/art/campus-vertical.webp before December)",
+    "origin": "THD Room Finder repository, made with gpt-image-2 in October 2026",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-01"
+  },
+  "refs/campus-square.png": {
+    "title": "The existing campus sticker art (design/print/art/campus-square.webp)",
+    "origin": "THD Room Finder repository, made with gpt-image-2 in October 2026",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-01"
+  },
+  "refs/focus-vertical.png": {
+    "title": "The existing focus poster art (design/print/art/focus-vertical.webp)",
+    "origin": "THD Room Finder repository, made with gpt-image-2 in October 2026",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-01"
+  },
+  "refs/focus-square.png": {
+    "title": "The existing focus sticker art (design/print/art/focus-square.webp)",
+    "origin": "THD Room Finder repository, made with gpt-image-2 in October 2026",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-01"
+  },
+  "refs/app-campus-map.png": {
+    "title": "The app's own 3D campus map (website/assets/desktop-map-light.webp, cropped to the map)",
+    "origin": "THD Room Finder repository; map data © OpenStreetMap contributors",
+    "author": "Alexander Rudaev",
+    "licence": "own work, project licence; map data ODbL",
+    "fetched": "2026-12-01"
+  },
+  "refs/campus-simple.png": {
+    "title": "The approved campus poster art (campus-simple r1 c2)",
+    "origin": "design/print/forge/out/campus-simple.png",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-01"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "focus-square",
+  "purpose": "Fixes the focus sticker art in the same way as the poster art.",
+  "size": "1024x1024",
+  "candidates": 2,
+  "background": "opaque",
+  "references": [
+    {
+      "file": "refs/focus-square.png",
+      "role": "THE PICTURE TO EDIT. Keep all of it except the fixes listed under OBJECTS."
+    }
+  ],
+  "prompt": {
+    "use": "An edit of an existing illustration for a printed THD Room Finder poster or sticker, fixing its mistakes.",
+    "scene": "Image 1, unchanged except for the fixes below.",
+    "objects": [
+      "FIX: the flat grey silhouette of the student is replaced by the same student painted in the style of the room: dark hoodie and jeans in natural colours, hair, hands on the laptop, lit from the window on the left with a soft shadow on the floor; seen from behind, sitting on the violet chair at the table, facing the laptop, both feet on the floor under the table; the chair's back is between the student and the viewer and the legs never pass through the chair",
+      "FIX: every table leg stands under a corner of its own tabletop, and each table is separate: tables do not merge into each other or meet at different heights",
+      "FIX: every chair stands with all four legs on the floor",
+      "FIX: the grid of purple rounded squares on the wall stays, but the sunbeam and the leaf shadows fall across it exactly as they fall on the rest of the wall, so it sits on the wall like paint",
+      "FIX: the tables on the left stand apart from each other, each with its own four legs"
+    ],
+    "composition": "Keep everything where it is in image 1, and keep the calm floor in the lower part empty: a white card is placed there."
+  }
+}

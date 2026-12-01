@@ -1,0 +1,19 @@
+{
+  "_note": "Edits of the existing poster art for THD Room Finder. The forge script and model settings are those of THD-AI/paper-studio's forge (December 2026). Every board is an edit of one existing illustration: keep it, fix only what the board lists.",
+  "api": "https://api.openai.com/v1/images/edits",
+  "image": {
+    "model": "gpt-image-2.6-sunburst",
+    "quality": "xhigh",
+    "complexity": "high",
+    "output_format": "png",
+    "usd_per_1m_output_tokens": 30,
+    "_cost_note": "The rate is the estimate measured for the Kaffeelisten forge. It is only used for est_usd in draw.json. The invoice is the truth."
+  },
+  "house": {
+    "style": "Keep image 1 exactly as it is: the same soft painted manner, palette, light, camera angle, framing and composition, the same objects in the same places. Change only what the board lists, and paint every change in the same manner so nobody can tell where the picture was edited.",
+    "field": "Colours stay those of image 1.",
+    "background": "The picture keeps filling the whole frame like image 1: no border, no white margin, no frame.",
+    "text": "None. No letters, numbers, labels, signs, logos, signatures or captions anywhere.",
+    "avoid": "Redrawing the picture from scratch; a different camera angle, crop or layout; photographic realism; a glossy 3D render; more detail or contrast than image 1; impossible geometry such as legs or objects passing through each other, table legs that do not meet the tabletop or floating furniture; shadows that disagree with the light; text of any kind; watermarks."
+  }
+}

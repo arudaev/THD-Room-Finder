@@ -1,0 +1,250 @@
+{
+  "_note": "Approved forge elements. One entry per board; history keeps what an entry replaced.",
+  "elements": {
+    "campus-vertical": {
+      "file": "out/campus-vertical.png",
+      "sha256": "2eb548c1043d6302919209f1716384da17a083801911cb5fc32ca7fbbc066394",
+      "size": "1024x1536",
+      "purpose": "Fixes the campus poster art: teal only where rooms are free, buildings with windows, no impossible shapes, ground that does not end in a cut edge.",
+      "source": {
+        "round": "r1",
+        "candidate": "c2",
+        "file": "raw/campus-vertical/r1/c2.png",
+        "sha256": "2eb548c1043d6302919209f1716384da17a083801911cb5fc32ca7fbbc066394"
+      },
+      "model": "gpt-image-2.6-sunburst",
+      "settings": {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "1024x1536",
+        "quality": "xhigh",
+        "complexity": "high",
+        "n": 2,
+        "background": "opaque",
+        "output_format": "png"
+      },
+      "approved": "2026-12-01T12:54:30.560Z",
+      "approved_by": "agent, first pass – the owner has not looked yet",
+      "note": "three teal roofs, windows, green courtyard, soft fade, car parks with cars",
+      "references": [
+        {
+          "image": 1,
+          "file": "refs/campus-vertical.png",
+          "sha256": "9957ea5ba6dcd8da8b985a374c99fdff8d82869cc9a10b9d7722d03c9c9a4b27",
+          "role": "THE PICTURE TO EDIT. Keep all of it except the fixes listed under OBJECTS.",
+          "licence": "own work, project licence",
+          "title": "The existing campus poster art (design/print/art/campus-vertical.webp)",
+          "origin": "THD Room Finder repository, made with gpt-image-2 in October 2026",
+          "author": "Alexander Rudaev (generated for the project)",
+          "fetched": "2026-12-01"
+        }
+      ],
+      "history": []
+    },
+    "campus-square": {
+      "file": "out/campus-square.png",
+      "sha256": "f191add4ad0e50d6c44a73c41d3af1cac5329c355576f89b171d2b69cd8a5a40",
+      "size": "1024x1024",
+      "purpose": "Fixes the campus sticker art in the same way as the poster art.",
+      "source": {
+        "round": "r1",
+        "candidate": "c1",
+        "file": "raw/campus-square/r1/c1.png",
+        "sha256": "f191add4ad0e50d6c44a73c41d3af1cac5329c355576f89b171d2b69cd8a5a40"
+      },
+      "model": "gpt-image-2.6-sunburst",
+      "settings": {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "1024x1024",
+        "quality": "xhigh",
+        "complexity": "high",
+        "n": 2,
+        "background": "opaque",
+        "output_format": "png"
+      },
+      "approved": "2026-12-01T12:54:31.403Z",
+      "approved_by": "agent, first pass – the owner has not looked yet",
+      "note": "long bar fully teal; the other candidate split it",
+      "references": [
+        {
+          "image": 1,
+          "file": "refs/campus-square.png",
+          "sha256": "aca328696335978d67479c43b91cad1a25aa6d6bb78e984d3241269839a57485",
+          "role": "THE PICTURE TO EDIT. Keep all of it except the fixes listed under OBJECTS.",
+          "licence": "own work, project licence",
+          "title": "The existing campus sticker art (design/print/art/campus-square.webp)",
+          "origin": "THD Room Finder repository, made with gpt-image-2 in October 2026",
+          "author": "Alexander Rudaev (generated for the project)",
+          "fetched": "2026-12-01"
+        }
+      ],
+      "history": []
+    },
+    "focus-vertical": {
+      "file": "out/focus-vertical.png",
+      "sha256": "57176720d697d33c6a9c0b32d170bb00fe827270bc63c92ebce5f123b130b773",
+      "size": "1024x1536",
+      "purpose": "Fixes the focus poster art: a real student instead of a grey cut-out, furniture that stands, a wall graphic that sits on the wall.",
+      "source": {
+        "round": "r1",
+        "candidate": "c2",
+        "file": "raw/focus-vertical/r1/c2.png",
+        "sha256": "57176720d697d33c6a9c0b32d170bb00fe827270bc63c92ebce5f123b130b773"
+      },
+      "model": "gpt-image-2.6-sunburst",
+      "settings": {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "1024x1536",
+        "quality": "xhigh",
+        "complexity": "high",
+        "n": 2,
+        "background": "opaque",
+        "output_format": "png"
+      },
+      "approved": "2026-12-01T12:54:32.101Z",
+      "approved_by": "agent, first pass – the owner has not looked yet",
+      "note": "leaf shadows fall across the wall graph; real student",
+      "references": [
+        {
+          "image": 1,
+          "file": "refs/focus-vertical.png",
+          "sha256": "173f84fd50357c7e9d55e48d234be68129a10b68a4ba7eebfb344d545e2ae357",
+          "role": "THE PICTURE TO EDIT. Keep all of it except the fixes listed under OBJECTS.",
+          "licence": "own work, project licence",
+          "title": "The existing focus poster art (design/print/art/focus-vertical.webp)",
+          "origin": "THD Room Finder repository, made with gpt-image-2 in October 2026",
+          "author": "Alexander Rudaev (generated for the project)",
+          "fetched": "2026-12-01"
+        }
+      ],
+      "history": []
+    },
+    "focus-square": {
+      "file": "out/focus-square.png",
+      "sha256": "3f6b7a3cc9f1253e5cf747b4638b4fdda87ec8a631af70dea719612f90f160c2",
+      "size": "1024x1024",
+      "purpose": "Fixes the focus sticker art in the same way as the poster art.",
+      "source": {
+        "round": "r1",
+        "candidate": "c2",
+        "file": "raw/focus-square/r1/c2.png",
+        "sha256": "3f6b7a3cc9f1253e5cf747b4638b4fdda87ec8a631af70dea719612f90f160c2"
+      },
+      "model": "gpt-image-2.6-sunburst",
+      "settings": {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "1024x1024",
+        "quality": "xhigh",
+        "complexity": "high",
+        "n": 2,
+        "background": "opaque",
+        "output_format": "png"
+      },
+      "approved": "2026-12-01T12:54:32.477Z",
+      "approved_by": "agent, first pass – the owner has not looked yet",
+      "note": "four legs on the front table, tables on the left apart",
+      "references": [
+        {
+          "image": 1,
+          "file": "refs/focus-square.png",
+          "sha256": "5b22e099cab17085bd4d7cf2f2ab489c006d31b9d2bd62b77a2085ef07c61ee0",
+          "role": "THE PICTURE TO EDIT. Keep all of it except the fixes listed under OBJECTS.",
+          "licence": "own work, project licence",
+          "title": "The existing focus sticker art (design/print/art/focus-square.webp)",
+          "origin": "THD Room Finder repository, made with gpt-image-2 in October 2026",
+          "author": "Alexander Rudaev (generated for the project)",
+          "fetched": "2026-12-01"
+        }
+      ],
+      "history": []
+    },
+    "campus-simple": {
+      "file": "out/campus-simple.png",
+      "sha256": "3b0d95d181f2777702ef3e95b919c7d37e57055df0b1d27c2b3b2194aa715c92",
+      "size": "1024x1536",
+      "purpose": "The October campus poster art, kept as simple as it is, with its invented buildings replaced by simple masses laid out like the real campus on the app's map.",
+      "source": {
+        "round": "r1",
+        "candidate": "c2",
+        "file": "raw/campus-simple/r1/c2.png",
+        "sha256": "3b0d95d181f2777702ef3e95b919c7d37e57055df0b1d27c2b3b2194aa715c92"
+      },
+      "model": "gpt-image-2.6-sunburst",
+      "settings": {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "1024x1536",
+        "quality": "xhigh",
+        "complexity": "high",
+        "n": 3,
+        "background": "opaque",
+        "output_format": "png"
+      },
+      "approved": "2026-12-01T14:20:57.229Z",
+      "approved_by": "agent, first pass – the owner has not looked yet",
+      "note": "approved by Alexander: October style, buildings as on the app map",
+      "references": [
+        {
+          "image": 1,
+          "file": "refs/campus-vertical.png",
+          "sha256": "9957ea5ba6dcd8da8b985a374c99fdff8d82869cc9a10b9d7722d03c9c9a4b27",
+          "role": "THE PICTURE TO EDIT. Keep its simplicity, soft painted manner, light, palette, camera angle, trees, lawns, paths, tiny people, the pond, and the calm pale lavender lower part. Only its buildings change.",
+          "licence": "own work, project licence",
+          "title": "The original October campus poster art (design/print/art/campus-vertical.webp before December)",
+          "origin": "THD Room Finder repository, made with gpt-image-2 in October 2026",
+          "author": "Alexander Rudaev (generated for the project)",
+          "fetched": "2026-12-01"
+        },
+        {
+          "image": 2,
+          "file": "refs/app-campus-map.png",
+          "sha256": "336bd3753d17bf05c7a72609ba33443c7128dea6ada1290bcfe2e5d6f819aa94",
+          "role": "THE BUILDING LAYOUT ONLY. Which buildings exist, their footprints and how they sit relative to each other, and which roofs are teal. Do NOT copy its letters, icons, outlines, flat map colours or its camera angle.",
+          "licence": "own work, project licence; map data ODbL",
+          "title": "The app's own 3D campus map (website/assets/desktop-map-light.webp, cropped to the map)",
+          "origin": "THD Room Finder repository; map data © OpenStreetMap contributors",
+          "author": "Alexander Rudaev",
+          "fetched": "2026-12-01"
+        }
+      ],
+      "history": []
+    },
+    "campus-sticker": {
+      "file": "out/campus-sticker.png",
+      "sha256": "6d2b4834d80fec5b86901c126f9f6669ed91eecd932bc4840eca12e47e04fc85",
+      "size": "1024x1024",
+      "purpose": "The campus sticker art: the same approved campus picture as the poster, recomposed square.",
+      "source": {
+        "round": "r1",
+        "candidate": "c1",
+        "file": "raw/campus-sticker/r1/c1.png",
+        "sha256": "6d2b4834d80fec5b86901c126f9f6669ed91eecd932bc4840eca12e47e04fc85"
+      },
+      "model": "gpt-image-2.6-sunburst",
+      "settings": {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "1024x1024",
+        "quality": "xhigh",
+        "complexity": "high",
+        "n": 2,
+        "background": "opaque",
+        "output_format": "png"
+      },
+      "approved": "2026-12-01T14:22:16.757Z",
+      "approved_by": "agent, first pass – the owner has not looked yet",
+      "note": "same picture as the approved poster, sits higher for the card",
+      "references": [
+        {
+          "image": 1,
+          "file": "refs/campus-simple.png",
+          "sha256": "3b0d95d181f2777702ef3e95b919c7d37e57055df0b1d27c2b3b2194aa715c92",
+          "role": "THE PICTURE. The approved campus poster art. Keep every building, roof colour, tree, path, the pond and the style exactly as they are.",
+          "licence": "own work, project licence",
+          "title": "The approved campus poster art (campus-simple r1 c2)",
+          "origin": "design/print/forge/out/campus-simple.png",
+          "author": "Alexander Rudaev (generated for the project)",
+          "fetched": "2026-12-01"
+        }
+      ],
+      "history": []
+    }
+  }
+}
