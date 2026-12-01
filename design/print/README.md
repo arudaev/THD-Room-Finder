@@ -11,8 +11,8 @@ stickers, and something to show the campus administration.
 | `thd-room-finder-focus-sticker-10cm.pdf` | 10 × 10 cm, 508 dpi | Focus sticker |
 | `thd-room-finder-qr.svg` | any | The bare QR code (a PNG is built next to it) |
 
-- **QR code:** opens the install page,
-  <https://arudaev.github.io/THD-Room-Finder/>, with error correction H and
+- **QR code:** opens the about page on the app host,
+  <https://thd-room-finder.vercel.app/about/>, with error correction H and
   the app icon in the middle. It is 6.5 cm on the posters and 3.4 cm on the
   stickers, and the build decodes every code again after rendering.
 - **Printed address:** `thd-room-finder.vercel.app`, the web app, for

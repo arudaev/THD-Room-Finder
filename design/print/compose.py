@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 ART, OUT = os.path.join(HERE, 'art'), os.path.join(HERE, 'out')
 os.makedirs(OUT, exist_ok=True)
-URL = 'https://arudaev.github.io/THD-Room-Finder/'
+URL = 'https://thd-room-finder.vercel.app/about/'
 # The QR opens the install page; the printed address is the web app.
 SHOWN_URL = 'thd-room-finder.vercel.app'
 F = 'C:/Windows/Fonts/'
@@ -94,34 +94,43 @@ def art(name, w, h):
 
 COPY = {
     'campus': dict(
-        head='Find a free room. Right now.', head_de='Finde jetzt einen freien Raum.',
-        sub='Live from the THD timetable: which rooms are free, and for how long.',
-        sub_de='Live aus dem THD-Stundenplan: welche Räume frei sind und wie lange.',
+        head='Find a free room. See how long it stays free.',
+        head_de='Finde einen freien Raum. Und wie lange er frei bleibt.',
+        sub='Every teaching room at THD, live from the official timetable.',
+        sub_de='Jeder Lehrraum der THD, live aus dem offiziellen Stundenplan.',
         short='Free rooms, live.', short_de='Freie Räume, live.'),
     'focus': dict(
         head='Find a room. Focus in it.', head_de='Raum finden. Darin fokussieren.',
-        sub='Pomodoro blocks, your semester focus graph and study sessions with your batch.',
-        sub_de='Pomodoro-Blöcke, dein Fokus-Verlauf im Semester und Lernsessions mit deinem Jahrgang.',
+        sub='Pomodoro in a free room or at home, and study tables with friends.',
+        sub_de='Pomodoro im freien Raum oder zu Hause, dazu Lerntische mit Freunden.',
         short='Find a room. Focus in it.', short_de='Raum finden. Darin fokussieren.'),
 }
 
 def poster(kind):
     W, H = 2480, 3508  # A4 at 300 dpi; scales cleanly to A3 and A2
     base = art(f'{kind}-vertical.webp', W, H)
+    d = ImageDraw.Draw(base)
+    c = COPY[kind]; M = 170
+    blocks = [  # (text, font, colour, line gap, space after)
+        (c['head'], font(BOLD, 152), NAVY, 1.12, 4),
+        (c['head_de'], font(SEMI, 84), MUTED, 1.18, 30),
+        (c['sub'], font(REG, 58), NAVY, 1.3, 4),
+        (c['sub_de'], font(REG, 50), MUTED, 1.3, 0),
+    ]
+    # Text ends at the same height whatever its length, so a two-line
+    # headline grows upwards into the art instead of squeezing the QR card.
+    height = sum(len(wrap(d, t, f, W - 2 * M)) * int(f.size * g) + a for t, f, _, g, a in blocks)
+    y = min(1930, 2380 - height)
     # Calm the lower part so the text reads cleanly over the art.
     fade = Image.new('L', (1, H), 0)
     for yy in range(H):
-        fade.putpixel((0, yy), int(max(0, min(1, (yy - 1650) / 450)) * 200))
+        fade.putpixel((0, yy), int(max(0, min(1, (yy - (y - 280)) / 450)) * 200))
     veil = Image.new('RGBA', (W, H), (246, 243, 252, 255))
     veil.putalpha(fade.resize((W, H)))
     base.alpha_composite(veil)
     d = ImageDraw.Draw(base)
-    c = COPY[kind]; M = 170
-    y = 1930
-    y = text_block(d, (M, y), c['head'], font(BOLD, 152), NAVY, W - 2 * M, 1.12) + 4
-    y = text_block(d, (M, y), c['head_de'], font(SEMI, 84), MUTED, W - 2 * M) + 30
-    y = text_block(d, (M, y), c['sub'], font(REG, 58), NAVY, W - 2 * M, 1.3)
-    y = text_block(d, (M, y + 4), c['sub_de'], font(REG, 50), MUTED, W - 2 * M, 1.3)
+    for t, f, col, g, a in blocks:
+        y = text_block(d, (M, y), t, f, col, W - 2 * M, g) + a
     box = (M - 30, y + 70, W - M + 30, H - 170)
     card(base, box, 70)
     d = ImageDraw.Draw(base)
