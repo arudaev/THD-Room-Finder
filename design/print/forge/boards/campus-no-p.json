@@ -1,0 +1,21 @@
+{
+  "id": "campus-no-p",
+  "purpose": "The approved campus poster art without building P, the small pavilion in the square.",
+  "size": "1024x1536",
+  "candidates": 2,
+  "background": "opaque",
+  "references": [
+    {
+      "file": "refs/campus-simple.png",
+      "role": "THE PICTURE TO EDIT. Keep all of it exactly, except the one fix under OBJECTS."
+    }
+  ],
+  "prompt": {
+    "use": "An edit of the approved illustration for a printed THD Room Finder poster.",
+    "scene": "Image 1, unchanged except for the fix below.",
+    "objects": [
+      "FIX: remove the small square pink building that stands alone in the middle of the paved square between the two long pink bars, with the small roof unit on top; in its place the paved square simply continues, with its paving lines and nothing else; every other building, tree, person and roof colour stays exactly as it is"
+    ],
+    "composition": "Keep everything where it is in image 1."
+  }
+}

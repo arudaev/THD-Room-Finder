@@ -40,5 +40,12 @@
     "author": "Alexander Rudaev (generated for the project)",
     "licence": "own work, project licence",
     "fetched": "2026-12-01"
+  },
+  "refs/campus-sticker.png": {
+    "title": "The approved campus sticker art (campus-sticker r1 c1)",
+    "origin": "design/print/forge/out/campus-sticker.png",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-01"
   }
 }

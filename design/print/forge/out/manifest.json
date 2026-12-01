@@ -245,6 +245,84 @@
         }
       ],
       "history": []
+    },
+    "campus-no-p": {
+      "file": "out/campus-no-p.png",
+      "sha256": "5c411161fbd997bbb38c02e78d06eb5f1391378b60633fd52a7fa068cc081c66",
+      "size": "1024x1536",
+      "purpose": "The approved campus poster art without building P, the small pavilion in the square.",
+      "source": {
+        "round": "r1",
+        "candidate": "c2",
+        "file": "raw/campus-no-p/r1/c2.png",
+        "sha256": "5c411161fbd997bbb38c02e78d06eb5f1391378b60633fd52a7fa068cc081c66"
+      },
+      "model": "gpt-image-2.6-sunburst",
+      "settings": {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "1024x1536",
+        "quality": "xhigh",
+        "complexity": "high",
+        "n": 2,
+        "background": "opaque",
+        "output_format": "png"
+      },
+      "approved": "2026-12-01T14:29:32.904Z",
+      "approved_by": "agent, first pass – the owner has not looked yet",
+      "note": "P removed, everything else kept",
+      "references": [
+        {
+          "image": 1,
+          "file": "refs/campus-simple.png",
+          "sha256": "3b0d95d181f2777702ef3e95b919c7d37e57055df0b1d27c2b3b2194aa715c92",
+          "role": "THE PICTURE TO EDIT. Keep all of it exactly, except the one fix under OBJECTS.",
+          "licence": "own work, project licence",
+          "title": "The approved campus poster art (campus-simple r1 c2)",
+          "origin": "design/print/forge/out/campus-simple.png",
+          "author": "Alexander Rudaev (generated for the project)",
+          "fetched": "2026-12-01"
+        }
+      ],
+      "history": []
+    },
+    "campus-sticker-no-p": {
+      "file": "out/campus-sticker-no-p.png",
+      "sha256": "55d1da1eaea680015e76c4d3ef2b03b6ef05fff9b99421cf382af6385212f08f",
+      "size": "1024x1024",
+      "purpose": "The approved campus sticker art without building P.",
+      "source": {
+        "round": "r1",
+        "candidate": "c1",
+        "file": "raw/campus-sticker-no-p/r1/c1.png",
+        "sha256": "55d1da1eaea680015e76c4d3ef2b03b6ef05fff9b99421cf382af6385212f08f"
+      },
+      "model": "gpt-image-2.6-sunburst",
+      "settings": {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "1024x1024",
+        "quality": "xhigh",
+        "complexity": "high",
+        "n": 2,
+        "background": "opaque",
+        "output_format": "png"
+      },
+      "approved": "2026-12-01T14:30:55.481Z",
+      "approved_by": "agent, first pass – the owner has not looked yet",
+      "note": "P removed, framing kept",
+      "references": [
+        {
+          "image": 1,
+          "file": "refs/campus-sticker.png",
+          "sha256": "6d2b4834d80fec5b86901c126f9f6669ed91eecd932bc4840eca12e47e04fc85",
+          "role": "THE PICTURE TO EDIT. Keep all of it exactly, except the one fix under OBJECTS.",
+          "licence": "own work, project licence",
+          "title": "The approved campus sticker art (campus-sticker r1 c1)",
+          "origin": "design/print/forge/out/campus-sticker.png",
+          "author": "Alexander Rudaev (generated for the project)",
+          "fetched": "2026-12-01"
+        }
+      ],
+      "history": []
     }
   }
 }

@@ -58,6 +58,8 @@ def decodes(img, scale=1.0):
     return val
 
 def wrap(d, text, f, width):
+    if '\n' in text:  # an explicit break starts a new line
+        return [ln for part in text.split('\n') for ln in wrap(d, part, f, width)]
     lines, line = [], ''
     for w in text.split():
         t = (line + ' ' + w).strip()
@@ -100,7 +102,7 @@ def art(name, w, h, shift=0.0):
         a = moved
     return a.crop((0, 0, w, h)) if a.height >= h else a.resize((w, h), Image.LANCZOS)
 
-SHIFT = {'campus': 0.09}  # the campus art's lowest building would sit under the headline
+SHIFT = {'campus': 0.09, 'focus': 0.12}  # keep buildings and furniture clear of the headline
 
 COPY = {
     'campus': dict(
@@ -121,8 +123,15 @@ def poster(kind):
     base = art(f'{kind}-vertical.webp', W, H, SHIFT.get(kind, 0.0))
     d = ImageDraw.Draw(base)
     c = COPY[kind]; M = 170
+    # One line if the headline fits; otherwise one line per sentence, so it
+    # never breaks mid-phrase ("See how / long it stays free").
+    head, hsize = c['head'], 152
+    if d.textlength(head, font=font(BOLD, hsize)) > W - 2 * M:
+        head = head.replace('. ', '.\n')
+        widest = max(d.textlength(ln, font=font(BOLD, 152)) for ln in head.split('\n'))
+        hsize = min(152, int(152 * (W - 2 * M) / widest))
     blocks = [  # (text, font, colour, line gap, space after)
-        (c['head'], font(BOLD, 152), NAVY, 1.12, 4),
+        (head, font(BOLD, hsize), NAVY, 1.1, 22),
         (c['head_de'], font(SEMI, 84), MUTED, 1.18, 30),
         (c['sub'], font(REG, 58), NAVY, 1.3, 4),
         (c['sub_de'], font(REG, 50), MUTED, 1.3, 0),
@@ -147,14 +156,16 @@ def poster(kind):
     q, ver, mods = qr_image(box[3] - box[1] - 110)
     base.paste(q, (box[0] + 55, box[1] + (box[3] - box[1] - q.height) // 2))
     tx = box[0] + 55 + q.width + 60; tw = box[2] - 60 - tx
-    ty = box[1] + 110
+    # The column is centred on the QR code, so the card has no dead corner.
+    col = 104 + 80 + int(72 * 1.1) + int(54 * 1.2) + 40 + 2 * int(46 * 1.35) + 36 + 40
+    ty = box[1] + (box[3] - box[1] - col) // 2
     brand(base, d, (tx, ty), 104)
-    ty += 200
+    ty += 104 + 80
     ty = text_block(d, (tx, ty), 'Scan to open', font(BOLD, 72), NAVY, tw, 1.1)
     ty = text_block(d, (tx, ty), 'Zum Öffnen scannen', font(SEMI, 54), MUTED, tw, 1.2) + 40
-    for line in ('Web and Android · free', 'No account needed', 'Web und Android · kostenlos', 'Ohne Konto'):
-        ty = text_block(d, (tx, ty), line, font(REG, 46), MUTED, tw, 1.3)
-    d.text((tx, box[3] - 100), SHOWN_URL, font=font(SEMI, 40), fill=BLUE, anchor='ls')
+    for line in ('Web and Android · free · no account', 'Web und Android · kostenlos · ohne Konto'):
+        ty = text_block(d, (tx, ty), line, font(REG, 46), MUTED, tw, 1.35)
+    d.text((tx, ty + 36), SHOWN_URL, font=font(SEMI, 40), fill=BLUE)
     d.text((W // 2, H - 80), 'A student project · Ein Studierendenprojekt', font=font(REG, 40), fill=MUTED, anchor='mm')
     return base.convert('RGB'), ver, mods, q.width
 
@@ -168,12 +179,17 @@ def sticker(kind):
     q, ver, mods = qr_image(box[3] - box[1] - 80)
     base.paste(q, (box[0] + 40, box[1] + 40))
     tx = box[0] + 40 + q.width + 50; tw = box[2] - 50 - tx
-    brand(base, d, (tx, box[1] + 70), 88)
-    ty = box[1] + 230
-    ty = text_block(d, (tx, ty), c['short'], font(BOLD, 74), NAVY, tw, 1.12) + 4
-    ty = text_block(d, (tx, ty), c['short_de'], font(SEMI, 50), MUTED, tw, 1.2) + 30
-    ty = text_block(d, (tx, ty), 'Scan to open · Web and Android · free', font(REG, 40), MUTED, tw, 1.3) + 14
+    # Measure the column first, then centre it on the QR code.
+    parts = [(c['short'], font(BOLD, 74), NAVY, 1.12, 4), (c['short_de'], font(SEMI, 50), MUTED, 1.2, 30),
+             ('Scan to open · Web and Android · free', font(REG, 40), MUTED, 1.3, 14)]
+    col = 88 + 72 + sum(len(wrap(d, t, f, tw)) * int(f.size * g) + a for t, f, _, g, a in parts) + 34 + 40 + 30
+    ty = box[1] + 40 + (q.height - col) // 2
+    brand(base, d, (tx, ty), 88)
+    ty += 88 + 72
+    for t, f, col_, g, a in parts:
+        ty = text_block(d, (tx, ty), t, f, col_, tw, g) + a
     d.text((tx, ty), SHOWN_URL, font=font(SEMI, 34), fill=BLUE)
+    d.text((tx, ty + 34 + 40), 'A student project · Ein Studierendenprojekt', font=font(REG, 30), fill=MUTED)
     return base.convert('RGB'), ver, mods, q.width
 
 for kind in ('campus', 'focus'):
