@@ -102,71 +102,102 @@ def art(name, w, h, shift=0.0):
         a = moved
     return a.crop((0, 0, w, h)) if a.height >= h else a.resize((w, h), Image.LANCZOS)
 
-SHIFT = {'campus': 0.09, 'focus': 0.12}  # keep buildings and furniture clear of the headline
+SHIFT = {'campus': 0.09, 'focus': 0.07}  # keep buildings and furniture clear of the headline
 
 COPY = {
+    # Hooks from BRIEF.md: the campus poster hangs in building I (between
+    # lectures), the focus poster by the café in building K (no seat).
+    # "Free" means free by the timetable, on the Deggendorf campus.
     'campus': dict(
-        head='Find a free room. See how long it stays free.',
-        head_de='Finde einen freien Raum. Und wie lange er frei bleibt.',
-        sub='Every teaching room at THD, live from the official timetable.',
-        sub_de='Jeder Lehrraum der THD, live aus dem offiziellen Stundenplan.',
+        head_de='Freistunde? Finde einen freien Raum.',
+        head='Free period? Find a free room.',
         short='Free rooms, live.', short_de='Freie Räume, live.'),
     'focus': dict(
-        head='Find a room. Focus in it.', head_de='Raum finden. Darin fokussieren.',
-        sub='Pomodoro in a free room or at home, and study tables with friends.',
-        sub_de='Pomodoro im freien Raum oder zu Hause, dazu Lerntische mit Freunden.',
+        head_de='Kein Platz zum Lernen?',
+        head='No seat to study?',
         short='Find a room. Focus in it.', short_de='Raum finden. Darin fokussieren.'),
 }
+FIX_DE = 'Jeder laut Stundenplan freie Lehrraum am Campus Deggendorf, und wie lange er frei bleibt.'
+FIX_EN = 'Every teaching room the timetable shows free on the Deggendorf campus, and for how long.'
+TAG = 'Studierendenprojekt, kein Angebot der THD  ·  Student project, not run by THD'
+
+def tag(base, d, xy, text, size):
+    f = font(SEMI, size); x, y = xy
+    w = d.textlength(text, font=f); h = int(size * 1.7)
+    ImageDraw.Draw(base).rounded_rectangle([x, y, x + w + size * 1.4, y + h], radius=h // 2, fill=(255, 255, 255, 235))
+    d.text((x + size * 0.7, y + h // 2), text, font=f, fill=NAVY, anchor='lm')
+    return y + h
+
+def roof_key(base, d, xy, size, right=False):
+    # Explains the campus art's roof colours (forge/fix/roof_grades.py).
+    # With right=True, xy is the pill's top-right corner.
+    x, y = xy; f = font(SEMI, size); sw = int(size * 1.05); gap = int(size * 0.5)
+    items = [((0, 121, 107), 'viele frei · many free'), ((178, 223, 219), 'wenige · a few'), ((206, 208, 214), 'keine · none')]
+    w = sum(sw + gap + d.textlength(t, font=f) + size * 1.3 for _, t in items) - size * 1.3 + size * 1.4
+    h = int(size * 1.9)
+    if right: x = int(x - w)
+    ImageDraw.Draw(base).rounded_rectangle([x, y, x + w, y + h], radius=h // 2, fill=(255, 255, 255, 235))
+    cx = x + size * 0.7
+    for col, t in items:
+        ImageDraw.Draw(base).rounded_rectangle([cx, y + (h - sw) // 2, cx + sw, y + (h + sw) // 2], radius=sw // 4, fill=col)
+        cx += sw + gap
+        d.text((cx, y + h // 2), t, font=f, fill=NAVY, anchor='lm')
+        cx += d.textlength(t, font=f) + size * 1.3
+    return y + h
 
 def poster(kind):
     W, H = 2480, 3508  # A4 at 300 dpi; scales cleanly to A3 and A2
     base = art(f'{kind}-vertical.webp', W, H, SHIFT.get(kind, 0.0))
     d = ImageDraw.Draw(base)
     c = COPY[kind]; M = 170
-    # One line if the headline fits; otherwise one line per sentence, so it
-    # never breaks mid-phrase ("See how / long it stays free").
-    head, hsize = c['head'], 152
-    if d.textlength(head, font=font(BOLD, hsize)) > W - 2 * M:
-        head = head.replace('. ', '.\n')
-        widest = max(d.textlength(ln, font=font(BOLD, 152)) for ln in head.split('\n'))
-        hsize = min(152, int(152 * (W - 2 * M) / widest))
-    blocks = [  # (text, font, colour, line gap, space after)
-        (head, font(BOLD, hsize), NAVY, 1.1, 22),
-        (c['head_de'], font(SEMI, 84), MUTED, 1.18, 30),
-        (c['sub'], font(REG, 58), NAVY, 1.3, 4),
-        (c['sub_de'], font(REG, 50), MUTED, 1.3, 0),
-    ]
-    # Text ends at the same height whatever its length, so a two-line
-    # headline grows upwards into the art instead of squeezing the QR card.
-    height = sum(len(wrap(d, t, f, W - 2 * M)) * int(f.size * g) + a for t, f, _, g, a in blocks)
-    y = min(1930, 2380 - height)
+    # Three levels: the hook (German first, the campus language, English right
+    # under it), then the card with the fix, the scan and the small print.
+    hsize = 150
+    widest = max(d.textlength(c['head_de'], font=font(BOLD, 150)), d.textlength(c['head'], font=font(SEMI, 108)))
+    if widest > W - 2 * M:
+        hsize = int(150 * (W - 2 * M) / widest)
+    hf, ef = font(BOLD, hsize), font(SEMI, int(hsize * 0.72))
+    QR = 820                                  # modules about 5.8 cm, quiet zone included 7 cm
+    card_h = QR + 100
+    box_bottom = H - 210                      # footer at H-140 stays inside the 10 mm margin
+    box_top = box_bottom - card_h
+    y = box_top - 70 - (int(44 * 1.7) + 34 + int(hsize * 1.1) + int(hsize * 0.72 * 1.15))
     # Calm the lower part so the text reads cleanly over the art.
     fade = Image.new('L', (1, H), 0)
     for yy in range(H):
-        fade.putpixel((0, yy), int(max(0, min(1, (yy - (y - 280)) / 450)) * 200))
+        fade.putpixel((0, yy), int(max(0, min(1, (yy - (y - 330)) / 420)) * 210))
     veil = Image.new('RGBA', (W, H), (246, 243, 252, 255))
     veil.putalpha(fade.resize((W, H)))
     base.alpha_composite(veil)
     d = ImageDraw.Draw(base)
-    for t, f, col, g, a in blocks:
-        y = text_block(d, (M, y), t, f, col, W - 2 * M, g) + a
-    box = (M - 30, y + 70, W - M + 30, H - 170)
+    y = tag(base, d, (M, y), TAG, 44) + 34
+    d = ImageDraw.Draw(base)
+    y = text_block(d, (M, y), c['head_de'], hf, NAVY, W - 2 * M, 1.1)
+    text_block(d, (M, y), c['head'], ef, MUTED, W - 2 * M, 1.15)
+    if kind == 'campus':   # the key reads first with the picture: top-right corner, inside the 10 mm margin
+        roof_key(base, d, (W - 130, 130), 40, right=True)
+        d = ImageDraw.Draw(base)
+    box = (M - 30, box_top, W - M + 30, box_bottom)
     card(base, box, 70)
     d = ImageDraw.Draw(base)
-    q, ver, mods = qr_image(box[3] - box[1] - 110)
-    base.paste(q, (box[0] + 55, box[1] + (box[3] - box[1] - q.height) // 2))
-    tx = box[0] + 55 + q.width + 60; tw = box[2] - 60 - tx
-    # The column is centred on the QR code, so the card has no dead corner.
-    col = 104 + 80 + int(72 * 1.1) + int(54 * 1.2) + 40 + 2 * int(46 * 1.35) + 36 + 40
-    ty = box[1] + (box[3] - box[1] - col) // 2
-    brand(base, d, (tx, ty), 104)
-    ty += 104 + 80
-    ty = text_block(d, (tx, ty), 'Scan to open', font(BOLD, 72), NAVY, tw, 1.1)
-    ty = text_block(d, (tx, ty), 'Zum Öffnen scannen', font(SEMI, 54), MUTED, tw, 1.2) + 40
-    for line in ('Web and Android · free · no account', 'Web und Android · kostenlos · ohne Konto'):
-        ty = text_block(d, (tx, ty), line, font(REG, 46), MUTED, tw, 1.35)
-    d.text((tx, ty + 36), SHOWN_URL, font=font(SEMI, 40), fill=BLUE)
-    d.text((W // 2, H - 80), 'A student project · Ein Studierendenprojekt', font=font(REG, 40), fill=MUTED, anchor='mm')
+    q, ver, mods = qr_image(QR)
+    base.paste(q, (box[0] + 50, box[1] + (card_h - q.height) // 2))
+    tx = box[0] + 50 + q.width + 50; tw = box[2] - 60 - tx
+    parts = [  # (text, font, colour, line gap, space after)
+        (FIX_DE, font(SEMI, 50), NAVY, 1.25, 8),
+        (FIX_EN, font(REG, 44), MUTED, 1.25, 34),
+        ('Scannen · im Browser · kostenlos · ohne Konto', font(BOLD, 44), NAVY, 1.3, 2),
+        ('Scan · in your browser · free · no account', font(REG, 42), MUTED, 1.3, 28),
+    ]
+    col = 96 + 44 + sum(len(wrap(d, t, f, tw)) * int(f.size * g) + a for t, f, _, g, a in parts) + 40
+    ty = box[1] + (card_h - col) // 2
+    brand(base, d, (tx, ty), 96)
+    ty += 96 + 44
+    for t, f, col_, g, a in parts:
+        ty = text_block(d, (tx, ty), t, f, col_, tw, g) + a
+    d.text((tx, ty), SHOWN_URL, font=font(SEMI, 40), fill=BLUE)
+    d.text((W // 2, H - 140), "Daten aus THabella, dem öffentlichen Stundenplan der THD · Data from THD’s public timetable (THabella)",
+           font=font(REG, 34), fill=MUTED, anchor='mm')
     return base.convert('RGB'), ver, mods, q.width
 
 def sticker(kind):

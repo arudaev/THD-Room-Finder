@@ -1,1 +1,5 @@
-out/*.png
+# Reader-round renders and local archives are large; only the notes are kept.
+rounds/**/*.png
+rounds/**/*.webp
+rounds/**/*.pdf
+archive/
