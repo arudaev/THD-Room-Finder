@@ -1,0 +1,33 @@
+{
+  "id": "campus-library",
+  "purpose": "The library (G) made recognisable: the square pink block between the bars at the east end of the forum, with large glass facades and short glass bridges to the two bars.",
+  "size": "1024x1536",
+  "candidates": 3,
+  "background": "opaque",
+  "mask": "refs/facades/mask-library.png",
+  "references": [
+    {
+      "file": "refs/campus-step2.png",
+      "role": "THE PICTURE TO EDIT. The library is the small square pink block standing between the two long bars at their lower-right end. Outside the mask nothing changes; the bars, their colonnade and their roofs stay exactly as they are."
+    },
+    {
+      "file": "refs/photo-forum.png",
+      "role": "THE LIBRARY IN REALITY (photo, the block at the far end of the forum): a pink block with a large dark glass front with horizontal louvres. Design only, simplified."
+    },
+    {
+      "file": "refs/photo-lane-bridge.png",
+      "role": "A GLASS BRIDGE ON THIS CAMPUS (photo): a short enclosed glass walkway with a flat metal roof spanning between two pink buildings at an upper floor. Design only."
+    }
+  ],
+  "prompt": {
+    "use": "A masked edit of the campus illustration for a printed THD Room Finder poster.",
+    "scene": "Image 1 unchanged, except the library, which now reads as the real THD library.",
+    "objects": [
+      "the library: the same square pink block, same size and position, three storeys; on its walls a large glass front of dark blue-grey glass with fine horizontal louvres across most of one wall, and a band of windows on the other; a flat light grey roof with one small roof box",
+      "two short enclosed glass bridges with flat roofs at upper-floor height, one linking the library to the long bar behind it, one linking it to the long bar in front of it, where the buildings are closest; each bridge a simple pale-glass box no longer than the gap",
+      "everything else, including the bars' colonnade, windows and roofs, stays exactly as in image 1"
+    ],
+    "composition": "Everything outside the mask stays exactly as in image 1. The library keeps its outline and height.",
+    "avoid_extra": "A dome, a cylinder, arches, signs, letters, a different building colour, changing the bars or their roofs, bridges longer than the gaps."
+  }
+}

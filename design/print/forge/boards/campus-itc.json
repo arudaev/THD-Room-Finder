@@ -1,0 +1,28 @@
+{
+  "id": "campus-itc",
+  "purpose": "ITC2 (the white courtyard building and slab at the lower right) given a simple window rhythm in white render, at the same level of detail as the rest; walls only.",
+  "size": "1024x1536",
+  "candidates": 3,
+  "background": "opaque",
+  "mask": "refs/facades/mask-itc3.png",
+  "references": [
+    {
+      "file": "refs/campus-step3.png",
+      "role": "THE PICTURE TO EDIT. Outside the mask nothing changes; the white buildings keep their outline, height and roofs."
+    },
+    {
+      "file": "refs/window-view.png",
+      "role": "THE PAINTING STYLE of this poster series."
+    }
+  ],
+  "prompt": {
+    "use": "A masked edit of the campus illustration for a printed THD Room Finder poster.",
+    "scene": "Image 1 unchanged, except the outer walls of the two white buildings at the lower right.",
+    "objects": [
+      "white render walls with three even rows of simple windows, soft blue-grey glass, small and few like the pink buildings' windows in image 1, and one glazed entrance on the ground floor of the larger building",
+      "the walls stay off-white with the same light and shade; the roofs, the courtyard and everything else stay exactly as in image 1"
+    ],
+    "composition": "Everything outside the mask stays exactly as in image 1.",
+    "avoid_extra": "Dense window grids, reflections, signs, letters, changing a roof colour, changing the buildings' shape or height."
+  }
+}

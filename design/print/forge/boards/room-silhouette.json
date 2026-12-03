@@ -1,0 +1,23 @@
+{
+  "id": "room-silhouette",
+  "purpose": "Art for the location posters: the quiet THD seminar room with one student as a flat cool-grey silhouette (THD AI brand), no focus graph on the wall.",
+  "size": "1024x1536",
+  "candidates": 2,
+  "background": "opaque",
+  "references": [
+    {
+      "file": "refs/focus-vertical-r1c2.png",
+      "role": "THE PICTURE TO EDIT. Keep the room, light, furniture, window, view and style exactly; only the fixes under OBJECTS change."
+    }
+  ],
+  "prompt": {
+    "use": "An edit of an existing illustration for a printed THD Room Finder poster.",
+    "scene": "Image 1, unchanged except for the fixes below.",
+    "objects": [
+      "FIX: the student becomes a flat, solid, light cool-grey silhouette (#9AA0A8): the same pose and outline, sitting on the chair at the laptop, but no face, no hair detail, no clothing folds, no shading and no highlights, one flat colour; the chair, table, laptop, book and mug stay painted as they are",
+      "FIX: the grid of purple squares on the wall is removed; the wall is plain, with the same sunlight and leaf shadows falling on it",
+      "FIX: the lower part of the picture below the furniture stays calm floor"
+    ],
+    "composition": "Keep everything where it is in image 1."
+  }
+}

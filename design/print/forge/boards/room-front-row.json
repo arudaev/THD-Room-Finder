@@ -1,0 +1,31 @@
+{
+  "id": "room-front-row",
+  "purpose": "Replace the badly drawn back furniture with a real front row, placed from the main table's perspective, and move the back wall back so the row has room in front of it.",
+  "size": "1024x1536",
+  "candidates": 3,
+  "background": "opaque",
+  "mask": "refs/mask-front-row.png",
+  "references": [
+    {
+      "file": "refs/room-silhouette-r1c1.png",
+      "role": "THE PICTURE TO EDIT. Only the transparent area of the mask changes. The student, the front chair, the main table and the laptop, book and mug on it stay exactly as they are. Keep the style, palette, light and wall texture."
+    },
+    {
+      "file": "refs/guide-front-row.png",
+      "role": "THE LAYOUT GUIDE, same size and position as image 1. Red lines: the exact outline of each front-row table, its top and its four legs. Blue lines: the exact outline of one chair, seat, four legs and backrest. Green line: where the back wall meets the floor. Paint the furniture exactly on these lines; draw none of the lines themselves."
+    }
+  ],
+  "prompt": {
+    "use": "A masked edit of an existing illustration for a printed THD Room Finder poster.",
+    "scene": "The row of tables in front of the student in image 1, redrawn as a real classroom row exactly on the lines of image 2. It is the next row: one table of exactly the same size and type as the main table (light wooden top, four thin red metal legs), standing directly behind the main table, parallel to it, turned the same way, with a clear walkway of about one metre between them; a second identical table beside it with a small gap, of which only the left end enters at the right edge of the picture. Behind the row there are about two metres of empty floor before the back wall.",
+    "objects": [
+      "front-row table 1 on the red lines: its top visible above and behind the main table and the laptop, its four legs reaching the floor where the red lines end",
+      "front-row table 2 on the red lines at the right edge: its left end and two left legs, a small gap from table 1",
+      "one violet upholstered chair with black legs on the blue lines, pushed in at table 1 on the side facing the viewer, its backrest toward the viewer and showing above the main table, its four legs standing on the floor under the main table between the main table's legs",
+      "the back wall further away, meeting the floor on the green line, with the same wall colour and sunlight; the floor continues up to it",
+      "no other tables or chairs; nothing touches the back wall"
+    ],
+    "composition": "Everything outside the edited area stays exactly as in image 1.",
+    "avoid_extra": "Drawing any guide line; tables smaller or larger than the red outlines; tables joined end to end; tables against the wall; a chair without four legs on the floor; a chair facing the viewer; furniture floating or passing through other furniture."
+  }
+}

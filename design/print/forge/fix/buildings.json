@@ -1,0 +1,19 @@
+{
+  "_note": "Campus art (campus-painted-2 r1 c1), 1024x1536. Per building the roof's three lower corners: L (left), B (nearest the viewer), R (right), and the wall height H in px. Faces: left = L-B dropped by H, right = B-R dropped by H. Kinds and facade sides from rounds/r5/building-facts.md.",
+  "buildings": [
+    {"id": "N1", "what": "north band head block (pink)",       "L": [340,158], "B": [392,207], "R": [423,193], "H": 46, "kind": "pink",  "left": "bands",  "right": "bands"},
+    {"id": "N2", "what": "north band small block (pink)",      "L": [299,202], "B": [329,234], "R": [369,214], "H": 46, "kind": "pink",  "left": "bands",  "right": "bands"},
+    {"id": "S1", "what": "south bar D, west part (pink)",      "L": [228,208], "B": [383,359], "R": [415,343], "H": 46, "kind": "pink",  "left": "river",  "right": "bands"},
+    {"id": "N3", "what": "north band block, grey roof (pink)", "L": [419,222], "B": [488,285], "R": [521,271], "H": 46, "kind": "pink",  "left": "forum",  "right": "bands"},
+    {"id": "N4", "what": "north bar C (pink)",                 "L": [515,297], "B": [690,460], "R": [720,446], "H": 46, "kind": "pink",  "left": "forum",  "right": "bands"},
+    {"id": "S2", "what": "south bar E (pink)",                 "L": [402,374], "B": [558,529], "R": [591,511], "H": 46, "kind": "pink",  "left": "river",  "right": "bands"},
+    {"id": "P1", "what": "small pink head block in the forum", "L": [537,428], "B": [579,464], "R": [618,435], "H": 40, "kind": "pink",  "left": "forum",  "right": "bands"},
+    {"id": "C1", "what": "grey cube", "L": [86,292],  "B": [146,343], "R": [199,307], "H": 50, "kind": "cube", "glass": "right"},
+    {"id": "C2", "what": "grey cube", "L": [222,338], "B": [254,371], "R": [296,350], "H": 44, "kind": "cube", "glass": "left"},
+    {"id": "C3", "what": "grey cube", "L": [207,414], "B": [240,449], "R": [286,424], "H": 46, "kind": "cube", "glass": "right"},
+    {"id": "C4", "what": "grey cube", "L": [314,440], "B": [371,490], "R": [412,460], "H": 50, "kind": "cube", "glass": "left"},
+    {"id": "C5", "what": "grey cube", "L": [346,556], "B": [415,616], "R": [468,578], "H": 50, "kind": "cube", "glass": "right"},
+    {"id": "W1", "what": "white courtyard building (ITC2)",    "L": [629,585], "B": [756,707], "R": [910,616], "H": 56, "kind": "white"},
+    {"id": "W2", "what": "white slab (ITC2+)",                 "L": [789,747], "B": [821,782], "R": [979,674], "H": 41, "kind": "white"}
+  ]
+}

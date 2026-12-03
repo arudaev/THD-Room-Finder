@@ -1,0 +1,36 @@
+{
+  "id": "campus-forum",
+  "purpose": "The forum between the two pink bars painted as the real THD forum: pale granite square with the long water basin and the dark stepped seating block, the colonnade feet standing on it; also cleans the old pit and the library's back edge.",
+  "size": "1024x1536",
+  "candidates": 3,
+  "background": "opaque",
+  "mask": "refs/facades/mask-forum.png",
+  "references": [
+    {
+      "file": "refs/campus-step4.png",
+      "role": "THE PICTURE TO EDIT. The masked strip is the open forum between the long pink bar with the colonnade and the long pink bar in front of it. Outside the mask nothing changes."
+    },
+    {
+      "file": "refs/photo-forum.png",
+      "role": "THE REAL FORUM (photo): a wide square of large pale granite slabs, a long rectangular water basin with a granite edge, a dark stepped stone seating block, small trees, the colonnade along the side. Design only, simplified."
+    },
+    {
+      "file": "refs/photo-colonnade.png",
+      "role": "THE COLONNADE meeting the forum (photo): the slender columns stand on the granite paving in front of the pink facade. Design only."
+    }
+  ],
+  "prompt": {
+    "use": "A masked edit of the campus illustration for a printed THD Room Finder poster.",
+    "scene": "Image 1 unchanged, except the forum strip, which now reads as the real THD forum seen from above, simplified.",
+    "objects": [
+      "the forum floor: pale warm granite paving in large slabs, with soft light and the shadows of the colonnade falling on it",
+      "a long narrow rectangular water basin with a light granite edge running along the middle of the forum, parallel to the bars, reflecting the sky in soft blue",
+      "one small dark stepped stone seating block on the paving",
+      "the colonnade columns stand on the paving at their feet; the library's roof keeps a clean back edge with a thin parapet, and a sliver of paving shows between the library and the columns",
+      "the step where the grey and the mint parts of the front bar meet: a clean pink end wall, the mint roof below it",
+      "nothing else changes; no people added"
+    ],
+    "composition": "Everything outside the mask stays exactly as in image 1.",
+    "avoid_extra": "Trees blocking the columns, fountains, cars, signs, letters, changing roof colours, changing the buildings."
+  }
+}

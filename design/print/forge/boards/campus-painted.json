@@ -1,0 +1,35 @@
+{
+  "id": "campus-painted",
+  "purpose": "The campus poster art repainted in the manner of the campus seen through the focus poster's window, with the real THD buildings' look, same layout and simplicity.",
+  "size": "1024x1536",
+  "candidates": 3,
+  "background": "opaque",
+  "references": [
+    {
+      "file": "refs/campus-current.png",
+      "role": "THE PICTURE TO EDIT. Keep its layout exactly: every building's footprint, position and height, the paths, the pond, the canal, the camera angle, and the calm pale lavender lower part. Keep every roof one flat, even colour, the same colour it has now."
+    },
+    {
+      "file": "refs/window-view.png",
+      "role": "THE LOOK. Paint the campus the way this window view is painted: soft painterly light, warm afternoon sun, slate-blue and soft pink tones, young trees with golden-yellow and fresh green leaves, red and blue modern seating blocks on the plazas, clean and calm. Take only the manner, palette and these details; not its camera or its window."
+    },
+    {
+      "file": "refs/thd-drone.png",
+      "role": "THE REAL CAMPUS. How the THD buildings really look: long salmon-pink blocks, dark grey cube buildings, flat roofs with small roof units, lawns with rows of young trees, paths, a plaza with blue seating. Use it for materials, proportions and details only; keep the layout of image 1."
+    }
+  ],
+  "prompt": {
+    "use": "An edit of the campus illustration for a printed THD Room Finder poster.",
+    "scene": "Image 1, the same campus from the same angle, repainted in the manner of image 2 with the true look of the buildings in image 3.",
+    "objects": [
+      "buildings: same footprints and heights as image 1; walls painted as clean planes in the materials of image 3 (salmon-pink render, dark slate-grey panels, off-white render) with a soft light side and a soft shade side and a short soft shadow on the ground; no window details",
+      "roofs: flat, each roof ONE even colour exactly as in image 1 (teal stays teal, light grey stays light grey), with a few small roof units",
+      "trees: young trees like image 2, golden-yellow and fresh green, along the paths and on the lawns, each with a soft shadow",
+      "a few red and blue seating blocks like image 2 on the paved squares between the buildings",
+      "people: a few tiny walkers on the paths, each about a quarter of a young tree's height",
+      "the lower part fades into calm, even pale lavender with no half-transparent trees, people or shadows"
+    ],
+    "composition": "Keep the campus where it is in image 1, from the top to about 55 percent of the height; below that only calm pale lavender, because a headline and a white card go there.",
+    "avoid_extra": "Windows, glass curtain walls, signs, text, photographic realism, changing any building's shape or position, roofs with patterns or gradients, half-transparent trees or people, shadows without trees."
+  }
+}

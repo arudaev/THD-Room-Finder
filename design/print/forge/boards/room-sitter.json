@@ -1,0 +1,30 @@
+{
+  "id": "room-sitter",
+  "purpose": "Redraw the seated figure smaller and truly sitting on the front chair; the old figure perched beside the chair and was too large.",
+  "size": "1024x1536",
+  "candidates": 3,
+  "background": "opaque",
+  "mask": "refs/mask-sitter.png",
+  "references": [
+    {
+      "file": "refs/room-sitter-base.png",
+      "role": "THE PICTURE TO EDIT. Outside the mask nothing changes. The front violet chair, the laptop, book, mug, the main table and the window stay exactly as they are. Inside the mask the old grey figure is replaced."
+    },
+    {
+      "file": "refs/guide-sitter.png",
+      "role": "POSE GUIDE, same size as image 1. The blue stick figure gives the new figure's position, size and pose exactly: head, shoulders, torso down to the hips resting on the chair seat, one arm to the keyboard, both thighs lying on the seat toward the table, both shins going down under the table, feet flat on the floor pointing away from the viewer. Never draw the lines themselves."
+    }
+  ],
+  "prompt": {
+    "use": "A masked edit of an existing illustration for a printed THD Room Finder poster.",
+    "scene": "Image 1: a student sits at the main table working on the laptop, seen from behind and a little to the left, drawn as the THD AI brand's flat silhouette.",
+    "objects": [
+      "THE FIGURE: one flat, solid, light cool-grey silhouette (#9AA0A8) with no face, no hair detail, no clothing folds, no shading and no highlights, in exactly the pose, position and size of the blue stick figure in image 2: hips resting ON the front chair's seat, the chair's backrest in front of the lower back so it hides the lower back, the shoulders and head above the backrest, one forearm reaching to the laptop keyboard, both thighs lying on top of the seat cushion and pointing toward the table, knees just past the front edge of the seat, both shins going down under the table, both feet flat on the floor beyond the chair's front legs, heels toward the viewer",
+      "the chair is in front of the figure where they overlap: the backrest and the two rear posts are drawn over the figure's back; the thighs are drawn over the seat cushion",
+      "where the old, larger figure was and the new one is not, the room continues: the window frame, the wall, the plant on the sill, the table top and its red legs, the floor with its sunlight",
+      "a soft grey shadow on the floor under the feet and the chair"
+    ],
+    "composition": "Everything outside the mask stays exactly as in image 1.",
+    "avoid_extra": "A figure standing or floating, a figure beside the chair instead of on it, legs passing through the chair, feet under the seat, a figure larger than the stick figure, any shading or detail on the figure, a second figure, the guide lines themselves."
+  }
+}

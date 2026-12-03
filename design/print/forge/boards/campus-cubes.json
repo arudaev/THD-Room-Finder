@@ -1,0 +1,43 @@
+{
+  "id": "campus-cubes",
+  "purpose": "The five 2014 cubes painted as the real dark cubes: charcoal walls, few large staggered windows, one glass corner; walls only.",
+  "size": "1024x1536",
+  "candidates": 3,
+  "background": "opaque",
+  "mask": "refs/facades/mask-cube.png",
+  "references": [
+    {
+      "file": "refs/campus-standard.png",
+      "role": "THE PICTURE TO EDIT. Outside the mask nothing changes: roofs, ground, trees, people, the other buildings."
+    },
+    {
+      "file": "refs/facades/guide-facades.png",
+      "role": "FACADE MAP, same size and position as image 1. Black faces = the cube walls to paint; the green strip on each cube = where its full-height glass corner foyer is. Never draw the map's colours."
+    },
+    {
+      "file": "refs/photo-cube-baunetz.png",
+      "role": "WHAT A CUBE REALLY LOOKS LIKE (photo): rough dark charcoal concrete, three storeys, few large windows in black frames staggered from floor to floor, a full-height glass foyer at one end. Take the design only, simplified."
+    },
+    {
+      "file": "refs/photo-cubes-commons.png",
+      "role": "THE CUBES IN THEIR SETTING (photo): dark grey cubes with long black window strips, a full-height glass stair foyer, lawn terraces. Design only."
+    },
+    {
+      "file": "refs/window-view.png",
+      "role": "THE PAINTING STYLE: how buildings are painted in this poster series (soft, simple, warm light, slate-blue shade)."
+    }
+  ],
+  "prompt": {
+    "use": "A masked edit of the campus illustration for a printed THD Room Finder poster.",
+    "scene": "Image 1 unchanged, except the walls of the five dark cubes, which now look like the real 2014 THD buildings of images 3 and 4, simplified.",
+    "objects": [
+      "cube walls: dark charcoal slate-grey stone-like concrete, clearly darker than now, lit faces mid slate grey and shaded faces deep charcoal",
+      "on each wall face: three storeys suggested by just two or three long horizontal windows with black frames, staggered so they do not line up from floor to floor; most of the wall stays plain; a low row of tall glazed bays along the ground floor",
+      "at the green strip of image 2: a full-height glass corner foyer, pale blue-grey glass from ground to roof",
+      "roof edges, roofs, roof boxes and everything around the cubes stay exactly as in image 1"
+    ],
+    "composition": "Everything outside the mask stays exactly as in image 1.",
+    "style": "Paint every change in the soft painted manner of image 1 and of the window view: simple planes, soft light and shade, a few clean strokes, the way a poster illustrator would simplify it; not photographic, no fine detail, no texture noise. The sun comes from the upper left: faces toward the lower left are lit, faces toward the lower right are in soft shade, as now.",
+    "avoid_extra": "Windows in a dense grid, window reflections, frames with many mullions, signs, letters, lilac or purple walls, changing a roof colour, changing a cube's shape or size, map colours."
+  }
+}

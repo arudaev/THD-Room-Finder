@@ -1,0 +1,30 @@
+{
+  "id": "room-chair-same",
+  "purpose": "Make the front-row chair the same chair model as the main chair, at the perspective-correct size and position.",
+  "size": "1024x1536",
+  "candidates": 3,
+  "background": "opaque",
+  "mask": "refs/mask-chair2.png",
+  "references": [
+    {
+      "file": "refs/room-rough-paste.png",
+      "role": "THE PICTURE TO EDIT. In the masked area a copy of the foreground chair has been pasted roughly at the right size and position, behind the main table. Keep its size, position and the positions of its feet exactly; clean everything else up. Outside the mask nothing changes."
+    },
+    {
+      "file": "refs/main-chair.png",
+      "role": "THE CHAIR MODEL. The chair in the masked area must be this exact chair: the same rounded violet upholstered backrest with the subtle pattern, the same thin dark grey tubular frame that runs up the back of the backrest's sides and around the seat, the same four straight tubular legs. Ignore the grey silhouette in this crop."
+    }
+  ],
+  "prompt": {
+    "use": "A masked edit of an existing illustration for a printed THD Room Finder poster.",
+    "scene": "The chair at the front-row table, pushed in, its backrest facing the viewer just in front of the table's front edge, its seat under the tabletop. It is the same chair as image 2, seen from the same angle, only smaller because it is further away, exactly where the pasted chair is in image 1.",
+    "objects": [
+      "exactly one chair, identical in design to image 2, at the size and position of the pasted chair in image 1",
+      "no second backrest above or behind it: the leftover violet shape above the pasted backrest is removed and the front-row table's top and the wall continue there",
+      "its four legs straight and complete, feet on the floor where the pasted legs end; where the main table is in front, the main table hides them",
+      "the floor, its sunlight and reflections continuous and clean, with no patches, smears or rectangles"
+    ],
+    "composition": "Everything outside the edited area stays exactly as in image 1.",
+    "avoid_extra": "A different chair design; a bigger or smaller chair than the pasted one; two backrests; broken or missing legs; patchy floor."
+  }
+}

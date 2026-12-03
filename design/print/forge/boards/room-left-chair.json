@@ -1,0 +1,25 @@
+{
+  "id": "room-left-chair",
+  "purpose": "Complete the left back chair: in round room-back-row r1 c1 only its backrest shows and it floats with no legs.",
+  "size": "1024x1536",
+  "candidates": 3,
+  "background": "opaque",
+  "mask": "refs/mask-left-chair.png",
+  "references": [
+    {
+      "file": "refs/room-back-row-r1c1.png",
+      "role": "THE PICTURE TO EDIT. Only the two transparent areas of the mask may change. Keep the style and light exactly."
+    }
+  ],
+  "prompt": {
+    "use": "A small masked edit of an existing illustration for a printed THD Room Finder poster.",
+    "scene": "The violet chair at the left back table, whose backrest shows above the main table, is made complete and standing.",
+    "objects": [
+      "upper area: the chair's backrest stays as it is, upright, with the back table's top and the wall behind it",
+      "lower area, the floor seen under the main table: directly below that backrest, the same chair's violet seat front edge and its four thin black metal legs, vertical, reaching down to the floor and standing on it, the two rear legs below the two sides of the backrest, the two front legs a little further away and slightly higher on the picture, the same leg style as the chair on the right",
+      "around the legs, the floor with the same sunlight stripes"
+    ],
+    "composition": "Everything outside the two areas stays exactly as in image 1.",
+    "avoid_extra": "A second chair; legs that splay outward; legs that end in the air; changing the main table, its legs, the mug, the book or the laptop."
+  }
+}

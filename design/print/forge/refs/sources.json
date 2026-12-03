@@ -47,5 +47,327 @@
     "author": "Alexander Rudaev (generated for the project)",
     "licence": "own work, project licence",
     "fetched": "2026-12-01"
+  },
+  "refs/focus-vertical-r1c2.png": {
+    "title": "The focus poster art after the December fix (focus-vertical r1 c2)",
+    "origin": "design/print/forge/out/focus-vertical.png",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-01"
+  },
+  "refs/guide-front-row.png": {
+    "title": "Layout guide for the front row, computed from the main table's perspective",
+    "origin": "design/print/forge (drawn from a floor homography fitted to the main table's feet)",
+    "author": "Alexander Rudaev (project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-01"
+  },
+  "refs/room-silhouette-r1c1.png": {
+    "title": "The approved room art with the silhouette (room-silhouette r1 c1)",
+    "origin": "design/print/forge/out/room-silhouette.png",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-01"
+  },
+  "refs/room-front-row-c2.png": {
+    "title": "Room art with the rebuilt front row (room-front-row r1 c2, extra leg removed)",
+    "origin": "design/print/forge/raw/room-front-row/r1/c2-fixed.png",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/guide-chair.png": {
+    "title": "Computed outline of the pushed-in chair at the front-row table",
+    "origin": "design/print/forge (floor homography from the main table's feet)",
+    "author": "Alexander Rudaev (project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/main-chair.png": {
+    "title": "Crop of the main (foreground) chair from the room art",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/room-rough-paste.png": {
+    "title": "Room art with the main chair pasted at the front-row position, scaled by perspective (rough)",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/room-legfix.png": {
+    "title": "Room art: room-chair-same r1 c3 with the straight back-right chair leg from c1 composited in",
+    "origin": "design/print/forge/raw/room-chair-same/r1/c3-legfix.png",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/guide-life.png": {
+    "title": "Computed outlines of two added chairs and the wall-graph area (floor homography from the main table's feet)",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/mask-life.png": {
+    "title": "Edit mask for the room-life board",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/campus-no-p.png": {
+    "title": "The approved campus poster art without building P (campus-no-p)",
+    "origin": "design/print/forge/out/campus-no-p.png",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/thd-aerial-insta.png": {
+    "title": "Aerial photo of the THD campus, cropped from a screenshot of the university's Instagram grid",
+    "origin": "instagram.com/th_deggendorf, screenshot supplied by the owner on 2026-12-02",
+    "author": "Technische Hochschule Deggendorf",
+    "licence": "used only as a private reference for building colours and materials; not reproduced",
+    "fetched": "2026-12-02"
+  },
+  "refs/room-grid.png": {
+    "title": "Room art with the focus graph composited onto the wall, wall tone matched (room-life r1 c1)",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/guide-chairs.png": {
+    "title": "Computed outlines of the two added chairs (floor homography from the main table's feet)",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/mask-chairs.png": {
+    "title": "Edit mask for the room-chairs board, the front-row table protected",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/room-sitter-base.png": {
+    "title": "Room art after the room-chairs round (c2 composite), before the figure redraw",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/guide-sitter.png": {
+    "title": "Pose guide for the seated figure: a stick figure placed on the front chair's seat, computed from the chair",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/mask-sitter.png": {
+    "title": "Edit mask around the old figure and the space under the table",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/campus-current.png": {
+    "title": "The campus poster art as of 2 December 2026 (campus-texture r1 c2), archived in design/print/archive/2026-12-02",
+    "origin": "design/print/forge/raw/campus-texture/r1/c2.png",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/window-view.png": {
+    "title": "The campus seen through the window of the focus poster art (crop)",
+    "origin": "design/print/art/focus-vertical.webp",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/thd-drone.png": {
+    "title": "Drone photo of the THD Deggendorf campus, cropped from a screenshot of the university's Instagram post of 27 August 2026",
+    "origin": "instagram.com/th_deggendorf, screenshot supplied by the owner on 2026-12-02",
+    "author": "Technische Hochschule Deggendorf",
+    "licence": "used only as a private reference for buildings and materials; not reproduced",
+    "fetched": "2026-12-02"
+  },
+  "refs/campus-facades-computed.png": {
+    "title": "Campus art with the facades computed and painted by fix/facades.py from fix/buildings.json and rounds/r5/building-facts.md",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/mask-walls.png": {
+    "title": "Edit mask: the building walls only (roofs, trees and ground protected)",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/campus-r6-base.png": {
+    "title": "Campus art round 6 (sunburst walls + computed colonnade), before roof grading",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/mask-no-itc.png": {
+    "title": "Edit mask over the white ITC2 buildings at the lower right and their shadows",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/photo-colonnade.png": {
+    "title": "The forum colonnade, crop of FH-Deggendorf-Campus.JPG (screenshot from the browser, cropped)",
+    "origin": "https://commons.wikimedia.org/wiki/File:FH-Deggendorf-Campus.JPG",
+    "author": "FH Deggendorf",
+    "licence": "CC BY 2.5 / CC BY-SA 3.0 / GFDL",
+    "fetched": "2026-12-02"
+  },
+  "refs/photo-forum.png": {
+    "title": "The forum, FH-Deggendorf-Campus.JPG (screenshot from the browser, cropped)",
+    "origin": "https://commons.wikimedia.org/wiki/File:FH-Deggendorf-Campus.JPG",
+    "author": "FH Deggendorf",
+    "licence": "CC BY 2.5 / CC BY-SA 3.0 / GFDL",
+    "fetched": "2026-12-02"
+  },
+  "refs/photo-portal.png": {
+    "title": "Portal slab between two bars, FH-Deggendorf-Seite.jpg (screenshot from the browser, cropped)",
+    "origin": "https://commons.wikimedia.org/wiki/File:FH-Deggendorf-Seite.jpg",
+    "author": "FH Deggendorf",
+    "licence": "CC BY 2.5 / CC BY-SA 3.0 / GFDL",
+    "fetched": "2026-12-02"
+  },
+  "refs/photo-bar-gable.png": {
+    "title": "Pink 1998 block, river side, crop of the 2018 campus panorama (screenshot from the browser, cropped)",
+    "origin": "https://commons.wikimedia.org/wiki/File:Hauptcampus_der_Technischen_Hochschule_Deggendorf_2018.jpg",
+    "author": "Danube-Waidler",
+    "licence": "CC BY-SA 4.0",
+    "fetched": "2026-12-02"
+  },
+  "refs/photo-mensa-stair.png": {
+    "title": "Pink head block with steel stair tower, crop of the 2018 campus panorama (screenshot from the browser, cropped)",
+    "origin": "https://commons.wikimedia.org/wiki/File:Hauptcampus_der_Technischen_Hochschule_Deggendorf_2018.jpg",
+    "author": "Danube-Waidler",
+    "licence": "CC BY-SA 4.0",
+    "fetched": "2026-12-02"
+  },
+  "refs/photo-lane-bridge.png": {
+    "title": "Lane between the bars with a glass bridge, FH-Deggendorf.jpg (screenshot from the browser, cropped)",
+    "origin": "https://commons.wikimedia.org/wiki/File:FH-Deggendorf.jpg",
+    "author": "unknown (Commons)",
+    "licence": "CC BY 2.5 / CC BY-SA 3.0 / GFDL",
+    "fetched": "2026-12-02"
+  },
+  "refs/photo-cubes-commons.png": {
+    "title": "The 2014 cubes and lawn terraces, crop of the 2018 campus panorama (screenshot from the browser, cropped)",
+    "origin": "https://commons.wikimedia.org/wiki/File:Hauptcampus_der_Technischen_Hochschule_Deggendorf_2018.jpg",
+    "author": "Danube-Waidler",
+    "licence": "CC BY-SA 4.0",
+    "fetched": "2026-12-02"
+  },
+  "refs/photo-cube-baunetz.png": {
+    "title": "A 2014 cube (Bez + Kock), BauNetz photo DEG_2 (screenshot from the browser, cropped)",
+    "origin": "https://www.baunetz.de/meldungen/Meldungen-TH_Deggendorf_durch_Bez_und_Kock_erweitert_4127053.html",
+    "author": "Marcel Peda",
+    "licence": "© Marcel Peda; private reference only, not reproduced",
+    "fetched": "2026-12-02"
+  },
+  "refs/campus-standard.png": {
+    "title": "The campus art standard of 2 December 2026 (archive/2026-12-02-standard)",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/facades/guide-facades.png": {
+    "title": "Facade map: each visible wall painted in its facade type colour (fix/facade_guide.py)",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/facades/mask-cube.png": {
+    "title": "Edit mask: the walls of the five 2014 cubes",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/facades/mask-pink.png": {
+    "title": "Edit mask: the walls of the pink 1998 buildings",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/facades/mask-itc.png": {
+    "title": "Edit mask: the walls of ITC2",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/campus-step1.png": {
+    "title": "Campus art after the cubes pass (campus-cubes r1 c2, whole cubes taken, roofs regraded)",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/facades/mask-pink2.png": {
+    "title": "Edit mask: walls of the pink 1998 buildings except the library, plus the colonnade roof-slab edge",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/campus-step2.png": {
+    "title": "Campus art after the pink pass (campus-pink r1 c2 taken, north bar deep, south bar east part mint)",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/facades/mask-library.png": {
+    "title": "Edit mask: the library and the gaps to the two bars",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/campus-step3.png": {
+    "title": "Campus art after the library pass (campus-library r1 c3, south bar roof kept in front)",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/facades/mask-itc3.png": {
+    "title": "Edit mask: the outer walls of ITC2",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-02"
+  },
+  "refs/campus-step4.png": {
+    "title": "Campus art after the ITC2 pass (campus-itc r1 c1)",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-03"
+  },
+  "refs/facades/mask-forum.png": {
+    "title": "Edit mask: the forum strip between the two pink bars",
+    "origin": "design/print/forge",
+    "author": "Alexander Rudaev (generated for the project)",
+    "licence": "own work, project licence",
+    "fetched": "2026-12-03"
   }
 }

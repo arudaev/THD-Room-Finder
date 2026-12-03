@@ -1,0 +1,28 @@
+{
+  "id": "room-chair",
+  "purpose": "Redraw only the chair at the front-row table so its legs, seat and backrest sit where a pushed-in chair physically stands.",
+  "size": "1024x1536",
+  "candidates": 3,
+  "background": "opaque",
+  "mask": "refs/mask-chair.png",
+  "references": [
+    {
+      "file": "refs/room-front-row-c2.png",
+      "role": "THE PICTURE TO EDIT. Only the transparent area of the mask changes. The main table, laptop, book and mug, the front-row table and everything else stay exactly as they are."
+    },
+    {
+      "file": "refs/guide-chair.png",
+      "role": "THE CHAIR'S EXACT GEOMETRY, same size and position as image 1. Blue lines: the backrest (top edge and sides), the seat outline and the four legs, each leg a vertical line from the seat corner down to where its foot touches the floor. Paint the chair exactly on these lines; draw none of the lines themselves."
+    }
+  ],
+  "prompt": {
+    "use": "A masked edit of an existing illustration for a printed THD Room Finder poster.",
+    "scene": "The same violet upholstered chair with black metal legs as in image 1, pushed in at the front-row table: its backrest stands just in front of the table's front edge, facing the viewer, and its seat slides under the tabletop. It sits exactly on the blue lines of image 2.",
+    "objects": [
+      "one chair exactly on the blue lines: backrest top edge, seat, and four straight vertical legs whose feet stand on the floor at the bottom ends of the blue leg lines; the two legs nearer the viewer are under the backrest's two lower corners; the two far legs are under the seat's far corners",
+      "where the main table is in front, it hides the chair, as now"
+    ],
+    "composition": "Everything outside the edited area stays exactly as in image 1.",
+    "avoid_extra": "Splayed or slanted legs; more or fewer than four legs; legs outside the seat's outline; a chair bigger or smaller than the blue outline; drawing any guide line."
+  }
+}

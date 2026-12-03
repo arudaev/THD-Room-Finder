@@ -1,0 +1,22 @@
+{
+  "id": "room-silhouette-2",
+  "purpose": "Fix the two geometry errors in the room art: the chair hidden behind the main desk, and the silhouette's shins under the seat.",
+  "size": "1024x1536",
+  "candidates": 2,
+  "background": "opaque",
+  "references": [
+    {
+      "file": "refs/room-silhouette-r1c1.png",
+      "role": "THE PICTURE TO EDIT. Keep all of it exactly; only the two fixes under OBJECTS change."
+    }
+  ],
+  "prompt": {
+    "use": "An edit of an existing illustration for a printed THD Room Finder poster.",
+    "scene": "Image 1, unchanged except for the two fixes below.",
+    "objects": [
+      "FIX 1: remove the violet chair that stands behind the main (nearest) table, whose backrest shows just to the right of the laptop screen and whose four dark legs show under the main table; in its place the back wall, the far table and the floor continue as they are, so the laptop screen stands clear against the wall",
+      "FIX 2: the grey silhouette sits on the front violet chair facing the table: its thighs rest along the seat and point toward the table, its knees bend at the front edge of the seat, and both lower legs go down from the knees UNDER THE TABLE, with both feet flat on the floor beneath the tabletop, to the right of and in front of the chair's front legs; no part of the legs or feet is under the seat or between the chair's legs; the silhouette stays one flat light cool-grey (#9AA0A8) shape with no detail"
+    ],
+    "composition": "Keep everything else where it is in image 1."
+  }
+}

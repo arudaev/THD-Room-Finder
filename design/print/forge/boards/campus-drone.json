@@ -1,0 +1,34 @@
+{
+  "id": "campus-drone",
+  "purpose": "The real THD campus from the drone photo's angle, painted in the window-view manner, for the campus poster.",
+  "size": "1024x1536",
+  "candidates": 3,
+  "background": "opaque",
+  "references": [
+    {
+      "file": "refs/thd-drone.png",
+      "role": "THE SCENE. The real THD campus: its buildings, their arrangement, the camera angle, the lawns and young trees, the hills on the horizon. Paint THIS campus, simplified."
+    },
+    {
+      "file": "refs/window-view.png",
+      "role": "THE LOOK. The manner of painting: soft painterly light, warm afternoon sun, slate-blue shade tones, soft pink highlights, golden-yellow and fresh green young trees. Not its camera, not its window."
+    },
+    {
+      "file": "refs/campus-current.png",
+      "role": "THE POSTER CONVENTION. The flat soft-teal roofs (the app's colour for free rooms) and light grey roofs, the calm pale lavender lower part of the page, and the level of simplicity. Not its camera or layout."
+    }
+  ],
+  "prompt": {
+    "use": "An illustration for a printed THD Room Finder poster (A4 portrait); a headline and a white card are placed over the lower part.",
+    "scene": "The campus of image 1, seen from the same high drone angle, painted in the manner of image 2 and simplified like image 3: the long salmon-pink buildings, the dark grey cube buildings in front of them, the lawns with rows of young trees, the paths, and far behind a soft hint of town and blue hills under a light sky.",
+    "objects": [
+      "buildings: the same buildings as image 1 in the same arrangement, as clean simple blocks; walls as clean planes in their real materials (salmon-pink render, dark slate-grey panels) with a warm sunlit side and a cool shade side; no window details",
+      "roofs: flat and simple, each roof ONE even colour: some soft teal and some light grey, as in image 3; no solar panels, no green roof texture",
+      "lawns and young trees like image 2, each tree with a soft shadow",
+      "a few tiny walkers on the paths, each about a quarter of a young tree's height",
+      "town and hills only as a soft, pale, simplified band at the very top"
+    ],
+    "composition": "Portrait. The campus fills the upper part of the frame, from the top to about 55 percent of the height; the lower part fades softly into calm, even pale lavender as in image 3, with nothing half-transparent in the fade.",
+    "avoid_extra": "Windows, glass curtain walls, solar panels, cars, signs, text, photographic realism, a copy of the photo's exact pixels or colours, half-transparent trees or people, shadows without trees."
+  }
+}

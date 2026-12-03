@@ -1,0 +1,39 @@
+{
+  "id": "room-life",
+  "purpose": "Bring life back to the room art: two more chairs at natural angles and the focus graph on the wall, as in the October focus poster, without breaking the corrected geometry.",
+  "size": "1024x1536",
+  "candidates": 3,
+  "background": "opaque",
+  "mask": "refs/mask-life.png",
+  "references": [
+    {
+      "file": "refs/room-legfix.png",
+      "role": "THE PICTURE TO EDIT. Outside the mask nothing changes: the grey silhouette, the front chair, the main table and everything on it, the front-row chair, the window and the light stay exactly as they are."
+    },
+    {
+      "file": "refs/guide-life.png",
+      "role": "LAYOUT GUIDE, same size as image 1. Blue lines: the two added chairs, computed from the room's perspective: the seat outline at seat height, four vertical legs from the seat corners to the feet on the floor, and the backrest above one seat edge. Purple box: where the focus graph goes on the wall. Follow positions, sizes and angles exactly; never draw the lines themselves."
+    },
+    {
+      "file": "refs/focus-vertical.png",
+      "role": "THE LOOK TO BRING BACK. Its grid of rounded squares on the wall, in pale lavender to deep violet (the app's focus graph), and its lively room with chairs at different angles. Do NOT copy its student, its chairs' positions or its tables."
+    },
+    {
+      "file": "refs/main-chair.png",
+      "role": "THE CHAIR MODEL. Every added chair is this exact chair: rounded violet upholstered backrest with the subtle pattern, thin dark grey tubular frame, four straight tubular legs. Ignore the grey silhouette in this crop."
+    }
+  ],
+  "prompt": {
+    "use": "A masked edit of an existing illustration for a printed THD Room Finder poster.",
+    "scene": "Image 1, the same quiet sunny seminar room, made a little livelier: someone has just left two chairs pulled out at an angle, and the focus graph is painted on the wall.",
+    "objects": [
+      "FOCUS GRAPH: in the purple box of image 2, on the wall below the ceiling light, a grid of small rounded squares like image 3, about 9 columns by 6 rows, evenly spaced on a flat wall plane, in pale lavender, mid violet and a few deep violet squares, soft and painted, with the same leaf shadows falling across it; no numbers or letters",
+      "CHAIR A at the right edge on the blue lines: pulled out from the left end of the right-hand front-row table and turned about 25 degrees, backrest toward the viewer; only its left part is in the picture, the rest is cut by the frame edge; four straight legs standing on the floor where the blue lines end",
+      "CHAIR B on the blue lines behind the right end of the front-row table, on the far side of that table: pulled out a little and turned about 20 degrees, its seat facing the viewer and its backrest toward the back wall; its backrest and the front edge of its seat show above and behind the tabletop, its legs show below the tabletop and stand on the floor where the blue lines end; the table is in front of it and hides what it covers",
+      "both added chairs the same model as image 4, smaller with distance exactly as the blue lines give, with soft floor shadows and reflections like the other chairs",
+      "nothing else changes: the existing front-row chair, tables, silhouette, laptop, book, mug, window, plant, ceiling light and the sunlight stay exactly as in image 1"
+    ],
+    "composition": "Everything outside the masked areas stays exactly as in image 1. The lower half of the picture stays calm floor.",
+    "avoid_extra": "Chairs facing the wrong way, chairs floating or sinking, slanted or bent legs, legs passing through a table, a chair standing inside a table, more than two added chairs, a different chair design, letters or numbers in the graph, the guide lines themselves."
+  }
+}

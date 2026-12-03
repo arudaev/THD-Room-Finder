@@ -211,13 +211,15 @@ async function stats(file) {
 const MIME = { '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg' };
 
 /** One POST to /v1/images/edits. node:https, because a round at this quality can take longer than fetch waits. */
-async function imagesEdit(fields, refs, key) {
+async function imagesEdit(fields, refs, key, mask) {
   const form = new FormData();
   for (const [k, v] of Object.entries(fields)) form.append(k, String(v));
   for (const r of refs) {
     const type = MIME[path.extname(r.file).toLowerCase()] ?? die(`unsupported reference type: ${rel(r.file)}`);
     form.append('image[]', new Blob([readFileSync(r.file)], { type }), path.basename(r.file));
   }
+  // A mask limits the edit to its transparent pixels on the first image; everything else is kept.
+  if (mask) form.append('mask', new Blob([readFileSync(mask)], { type: 'image/png' }), path.basename(mask));
   const packed = new Response(form);
   const body = Buffer.from(await packed.arrayBuffer());
   const text = await new Promise((resolve, reject) => {
@@ -271,7 +273,9 @@ async function cmdDraw(id) {
   mkdirSync(dir, { recursive: false });
   console.log(`${id} r${round}: ${board.candidates} candidates, ${refs.length} references, key from ${source}`);
   const started = new Date();
-  const data = await imagesEdit(fields, refs, key);
+  const mask = board.mask ? path.resolve(HERE, board.mask) : null;
+  if (mask && !existsSync(mask)) die(`mask missing: ${board.mask}`);
+  const data = await imagesEdit(fields, refs, key, mask);
   if (data.error || !Array.isArray(data.data)) {
     const message = scrub(JSON.stringify(data.error ?? data).slice(0, 400), key);
     saveJson(path.join(dir, 'failed.json'), { board: id, round, time: started.toISOString(), error: message });
@@ -295,6 +299,7 @@ async function cmdDraw(id) {
     settings: Object.fromEntries(Object.entries(fields).filter(([k]) => k !== 'prompt')),
     prompt,
     references: refs.map((r) => ({ image: r.n, file: rel(r.file), sha256: sha256(r.file), role: r.role, licence: r.source?.licence ?? null })),
+    mask: mask ? { file: rel(mask), sha256: sha256(mask) } : null,
     usage,
     est_usd: usage?.output_tokens ? Math.round((usage.output_tokens * rate) / 1e4) / 100 : null,
     est_usd_note: usage?.output_tokens ? `output tokens × $${rate} per million – an estimate, not the invoice` : 'the API returned no usage',

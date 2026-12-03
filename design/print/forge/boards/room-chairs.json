@@ -1,0 +1,34 @@
+{
+  "id": "room-chairs",
+  "purpose": "Redraw the two added chairs: the far chair BEHIND the front-row table (not inside it), the edge chair the same model as the others.",
+  "size": "1024x1536",
+  "candidates": 3,
+  "background": "opaque",
+  "mask": "refs/mask-chairs.png",
+  "references": [
+    {
+      "file": "refs/room-grid.png",
+      "role": "THE PICTURE TO EDIT. Outside the mask nothing changes. The front-row table's top and legs are outside the mask and must stay exactly as they are."
+    },
+    {
+      "file": "refs/guide-chairs.png",
+      "role": "LAYOUT GUIDE, same size as image 1. Blue lines: the two chairs, computed from the room's perspective: the seat outline at seat height, four vertical legs from the seat corners to the feet on the floor, and the backrest above one seat edge. Follow positions, sizes and angles exactly; never draw the lines themselves."
+    },
+    {
+      "file": "refs/main-chair.png",
+      "role": "THE CHAIR MODEL. Both chairs are this exact chair: a rectangular violet upholstered backrest held between two dark grey tubular posts, a violet seat, a thin dark grey tubular frame and four straight tubular legs. Not a rounded shell chair. Ignore the grey silhouette in this crop."
+    }
+  ],
+  "prompt": {
+    "use": "A masked edit of an existing illustration for a printed THD Room Finder poster.",
+    "scene": "Image 1, the same sunny seminar room, with two chairs pulled out at an angle as if people just left.",
+    "objects": [
+      "CHAIR B on the blue lines on the FAR side of the right-hand end of the front-row table, between that table and the back wall: pulled out a little and turned about 20 degrees, its seat facing the viewer and its backrest toward the back wall; all four feet stand on the floor BEHIND the table's back legs, further away than the table; its backrest shows above the far edge of the tabletop and its legs show below the tabletop, between and behind the table's legs; the table is in front of it",
+      "CHAIR A on the blue lines at the right edge: pulled out from the left end of the right-hand table and turned about 25 degrees, backrest toward the viewer; only its left part is in the picture; four straight legs on the floor where the blue lines end",
+      "both chairs exactly the model of image 3, smaller with distance as the blue lines give, with soft floor reflections like the other chairs",
+      "nothing else changes"
+    ],
+    "composition": "Everything outside the masked areas stays exactly as in image 1.",
+    "avoid_extra": "A chair inside or under a table, a table leg crossing a chair seat, a rounded shell chair, chairs facing the wrong way, floating or slanted legs, more than these two chairs, the guide lines themselves."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "campus-texture",
+  "purpose": "The approved campus art with all windows removed and the facades given a light material texture true to the real THD buildings.",
+  "size": "1024x1536",
+  "candidates": 3,
+  "background": "opaque",
+  "references": [
+    {
+      "file": "refs/campus-no-p.png",
+      "role": "THE PICTURE TO EDIT. Keep all of it exactly: layout, camera, trees, lawns, paths, pond, tiny people, roof colours, light and the pale lavender lower part. Only the building walls change."
+    },
+    {
+      "file": "refs/thd-aerial-insta.png",
+      "role": "MATERIALS ONLY. The real THD campus from the air: the long buildings in smooth salmon-pink render, the cube buildings in dark slate-grey panel cladding, the light buildings in pale render. Take only the wall colours and the feel of those materials. Do NOT copy its windows, its camera, its layout, its green roofs, the town or the sky."
+    }
+  ],
+  "prompt": {
+    "use": "An edit of the approved illustration for a printed THD Room Finder poster.",
+    "scene": "Image 1, unchanged except for the building walls.",
+    "objects": [
+      "FIX: remove every window on every building: no window rows, no glass, no dark openings, no window frames anywhere",
+      "FIX: instead, each wall gets a quiet material texture true to image 2, painted softly in the manner of image 1: the salmon-pink buildings a smooth mineral render with faint grain and very faint horizontal lines at each floor; the dark slate-grey cubes fine vertical cladding panels with thin seams; the off-white courtyard building and slab a pale render with faint grain",
+      "the walls keep their light and shadow sides, so each building still reads as a clean solid block",
+      "every roof stays exactly as it is: the soft teal roofs teal, the light grey roofs light grey, roof units as they are"
+    ],
+    "composition": "Keep everything where it is in image 1.",
+    "avoid_extra": "Windows of any kind; doors; signs; photographic realism; busy or high-contrast texture; changing a roof colour; changing a building's shape or position."
+  }
+}

@@ -323,6 +323,145 @@
         }
       ],
       "history": []
+    },
+    "room-silhouette": {
+      "file": "out/room-silhouette.png",
+      "sha256": "93cf8347cd41e8290af1a89a6ff546a4e8b37650faab1aa6a33c8522604983a0",
+      "size": "1024x1536",
+      "purpose": "Art for the location posters: the quiet THD seminar room with one student as a flat cool-grey silhouette (THD AI brand), no focus graph on the wall.",
+      "source": {
+        "round": "r1",
+        "candidate": "c1",
+        "file": "raw/room-silhouette/r1/c1.png",
+        "sha256": "93cf8347cd41e8290af1a89a6ff546a4e8b37650faab1aa6a33c8522604983a0"
+      },
+      "model": "gpt-image-2.6-sunburst",
+      "settings": {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "1024x1536",
+        "quality": "xhigh",
+        "complexity": "high",
+        "n": 2,
+        "background": "opaque",
+        "output_format": "png"
+      },
+      "approved": "2026-12-01T19:21:14.936Z",
+      "approved_by": "agent, first pass – the owner has not looked yet",
+      "note": "flat grey silhouette, plain wall",
+      "references": [
+        {
+          "image": 1,
+          "file": "refs/focus-vertical-r1c2.png",
+          "sha256": "57176720d697d33c6a9c0b32d170bb00fe827270bc63c92ebce5f123b130b773",
+          "role": "THE PICTURE TO EDIT. Keep the room, light, furniture, window, view and style exactly; only the fixes under OBJECTS change.",
+          "licence": "own work, project licence",
+          "title": "The focus poster art after the December fix (focus-vertical r1 c2)",
+          "origin": "design/print/forge/out/focus-vertical.png",
+          "author": "Alexander Rudaev (generated for the project)",
+          "fetched": "2026-12-01"
+        }
+      ],
+      "history": []
+    },
+    "room-front-row": {
+      "file": "out/room-front-row.png",
+      "sha256": "5def9a5abbc22bbc075d53fd62bcac86540dc9ee46a98e7f5564780d2b99dbf5",
+      "size": "1024x1536",
+      "purpose": "Replace the badly drawn back furniture with a real front row, placed from the main table's perspective, and move the back wall back so the row has room in front of it.",
+      "source": {
+        "round": "r1",
+        "candidate": "c2-fixed",
+        "file": "raw/room-front-row/r1/c2-fixed.png",
+        "sha256": "4dba53ce2a07fa33d8c94f3983a619423c3dfe2b0a56aebd3837769a017bd57f"
+      },
+      "model": "gpt-image-2.6-sunburst",
+      "settings": {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "1024x1536",
+        "quality": "xhigh",
+        "complexity": "high",
+        "n": 3,
+        "background": "opaque",
+        "output_format": "png"
+      },
+      "approved": "2026-12-01T21:53:11.157Z",
+      "approved_by": "agent, first pass – the owner has not looked yet",
+      "note": "approved by Alexander: front row from the computed layout, extra chair leg removed by hand",
+      "references": [
+        {
+          "image": 1,
+          "file": "refs/room-silhouette-r1c1.png",
+          "sha256": "93cf8347cd41e8290af1a89a6ff546a4e8b37650faab1aa6a33c8522604983a0",
+          "role": "THE PICTURE TO EDIT. Only the transparent area of the mask changes. The student, the front chair, the main table and the laptop, book and mug on it stay exactly as they are. Keep the style, palette, light and wall texture.",
+          "licence": "own work, project licence",
+          "title": "The approved room art with the silhouette (room-silhouette r1 c1)",
+          "origin": "design/print/forge/out/room-silhouette.png",
+          "author": "Alexander Rudaev (generated for the project)",
+          "fetched": "2026-12-01"
+        },
+        {
+          "image": 2,
+          "file": "refs/guide-front-row.png",
+          "sha256": "53461a1da05abc182f13b1ce0fd5cc54d486bd9d4fb1f4ef7a44bbc42ade51b7",
+          "role": "THE LAYOUT GUIDE, same size and position as image 1. Red lines: the exact outline of each front-row table, its top and its four legs. Blue lines: the exact outline of one chair, seat, four legs and backrest. Green line: where the back wall meets the floor. Paint the furniture exactly on these lines; draw none of the lines themselves.",
+          "licence": "own work, project licence",
+          "title": "Layout guide for the front row, computed from the main table's perspective",
+          "origin": "design/print/forge (drawn from a floor homography fitted to the main table's feet)",
+          "author": "Alexander Rudaev (project)",
+          "fetched": "2026-12-01"
+        }
+      ],
+      "history": []
+    },
+    "room-chair-same": {
+      "file": "out/room-chair-same.png",
+      "sha256": "4aeb982976522dee7bfe19b1fadaabc6e4a77bbc8e57b6dbffe53613152b6e38",
+      "size": "1024x1536",
+      "purpose": "Make the front-row chair the same chair model as the main chair, at the perspective-correct size and position.",
+      "source": {
+        "round": "r1",
+        "candidate": "c2",
+        "file": "raw/room-chair-same/r1/c2.png",
+        "sha256": "4aeb982976522dee7bfe19b1fadaabc6e4a77bbc8e57b6dbffe53613152b6e38"
+      },
+      "model": "gpt-image-2.6-sunburst",
+      "settings": {
+        "model": "gpt-image-2.6-sunburst",
+        "size": "1024x1536",
+        "quality": "xhigh",
+        "complexity": "high",
+        "n": 3,
+        "background": "opaque",
+        "output_format": "png"
+      },
+      "approved": "2026-12-01T23:08:16.873Z",
+      "approved_by": "agent, first pass – the owner has not looked yet",
+      "note": "approved by Alexander: same chair as the main one, legs at the computed spots",
+      "references": [
+        {
+          "image": 1,
+          "file": "refs/room-rough-paste.png",
+          "sha256": "fc4de43e3fd673fdeb0f880e21e48982f82af8852b9705bd7bd139eabcab2985",
+          "role": "THE PICTURE TO EDIT. In the masked area a copy of the foreground chair has been pasted roughly at the right size and position, behind the main table. Keep its size, position and the positions of its feet exactly; clean everything else up. Outside the mask nothing changes.",
+          "licence": "own work, project licence",
+          "title": "Room art with the main chair pasted at the front-row position, scaled by perspective (rough)",
+          "origin": "design/print/forge",
+          "author": "Alexander Rudaev (generated for the project)",
+          "fetched": "2026-12-02"
+        },
+        {
+          "image": 2,
+          "file": "refs/main-chair.png",
+          "sha256": "579bdf01de4231284bdfeb5c2dc55ab52ceb11795f46f6cc2a7a2fd84ab04ee9",
+          "role": "THE CHAIR MODEL. The chair in the masked area must be this exact chair: the same rounded violet upholstered backrest with the subtle pattern, the same thin dark grey tubular frame that runs up the back of the backrest's sides and around the seat, the same four straight tubular legs. Ignore the grey silhouette in this crop.",
+          "licence": "own work, project licence",
+          "title": "Crop of the main (foreground) chair from the room art",
+          "origin": "design/print/forge",
+          "author": "Alexander Rudaev (generated for the project)",
+          "fetched": "2026-12-02"
+        }
+      ],
+      "history": []
     }
   }
 }

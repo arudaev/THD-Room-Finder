@@ -4,3 +4,4 @@ refs/*.png
 refs/*.webp
 refs/downloads/
 out/*.png
+refs/**/*.png

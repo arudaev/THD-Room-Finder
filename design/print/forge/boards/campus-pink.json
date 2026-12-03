@@ -1,0 +1,44 @@
+{
+  "id": "campus-pink",
+  "purpose": "The pink 1998 buildings painted as the real ones: the forum colonnade on the north bar, punched windows with pale blinds on the river side, window bands on the east ends, the Mensa's steel stair tower; walls only.",
+  "size": "1024x1536",
+  "candidates": 3,
+  "background": "opaque",
+  "mask": "refs/facades/mask-pink2.png",
+  "references": [
+    {
+      "file": "refs/campus-step1.png",
+      "role": "THE PICTURE TO EDIT. Keep every building's exact outline, height and roof, and everything outside the mask, exactly as they are."
+    },
+    {
+      "file": "refs/facades/guide-facades.png",
+      "role": "FACADE MAP, same size and position as image 1. MAGENTA faces = colonnade facades; YELLOW faces = river-side facades; CYAN faces = east end walls; ORANGE = the Mensa. Never draw the map's colours."
+    },
+    {
+      "file": "refs/photo-colonnade.png",
+      "role": "THE COLONNADE (photo of the forum): slender round grey concrete columns as tall as the whole three-storey building, standing just in front of the pink facade, one per window bay, carrying a thin flat projecting roof slab; behind them tall windows in pairs. Design only, simplified."
+    },
+    {
+      "file": "refs/photo-bar-gable.png",
+      "role": "A PINK 1998 BUILDING (photo): smooth salmon-pink render, even rows of windows with pale external blinds, a full-height dark glass stair strip. Design only."
+    },
+    {
+      "file": "refs/photo-mensa-stair.png",
+      "role": "THE MENSA'S STEEL STAIR TOWER (photo): an open dark steel stair tower standing against the pink wall. Design only."
+    }
+  ],
+  "prompt": {
+    "use": "A masked edit of the campus illustration for a printed THD Room Finder poster.",
+    "scene": "Image 1 unchanged, except the walls of the pink buildings, which now look like the real 1998 THD buildings of images 3 to 5, simplified as a poster illustrator would.",
+    "objects": [
+      "MAGENTA faces (the long north bar's side facing the open forum): the colonnade: a row of slender light-grey round columns from the ground up to the roof edge, evenly spaced, standing just in front of the pink wall and casting thin soft shadows on it, with a thin light roof slab along the top edge; behind the columns three storeys of tall windows in pairs",
+      "YELLOW faces (the south bar's long side toward the dark cubes): smooth salmon-pink wall with four even rows of small punched windows with pale blinds, and one narrow dark glass stair strip from ground to roof",
+      "CYAN faces (the short east end walls): pink wall with two or three horizontal window bands with grey panels between the windows",
+      "ORANGE (the Mensa, the small block between the bars at the far end): pink wall with rows of windows and a dark open steel stair tower standing against one wall",
+      "all windows small, soft and few, as rhythm, not as detail; the pink stays the same salmon pink; roofs, roof edges, ground and everything else stay exactly as in image 1"
+    ],
+    "composition": "Everything outside the mask stays exactly as in image 1. No building changes its outline or height.",
+    "style": "Paint every change in the soft painted manner of image 1 and of the dark cubes already in it: simple planes, soft light and shade, a few clean strokes, the way a poster illustrator would simplify it; not photographic, no fine detail.",
+    "avoid_extra": "Dense window grids, reflections, signs, letters, arches, balconies, changing a roof colour, changing a building's shape or height, map colours."
+  }
+}

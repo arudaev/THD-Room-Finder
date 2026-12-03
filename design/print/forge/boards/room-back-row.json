@@ -1,0 +1,27 @@
+{
+  "id": "room-back-row",
+  "purpose": "Fix only the back row of the room art: the tables behind the main table and the three chairs at them. The student, the front chair, the main table and everything on it are protected by the mask.",
+  "size": "1024x1536",
+  "candidates": 3,
+  "background": "opaque",
+  "mask": "refs/mask-background.png",
+  "references": [
+    {
+      "file": "refs/room-silhouette-r1c1.png",
+      "role": "THE PICTURE TO EDIT. Only the transparent area of the mask may change: the back row of furniture behind and to the right of the main table. Keep the style, light, wall, floor and sunlight exactly."
+    }
+  ],
+  "prompt": {
+    "use": "A masked edit of an existing illustration for a printed THD Room Finder poster.",
+    "scene": "The back row of the classroom in image 1, redrawn correctly. Behind the main table there is ONE straight row of two identical tables standing side by side against the back wall, both at the same distance from the viewer: their tops are at the same height in the picture, the same depth and the same length, each a bit smaller than the main table because they are further away, with light wooden tops and four thin red metal legs each, every leg standing on the floor under a corner of its own top.",
+    "objects": [
+      "two identical back tables in one row, as described, the left one partly hidden behind the laptop and the main table, the right one fully visible",
+      "exactly two violet upholstered chairs with black legs at the back tables, on the side facing the viewer, pushed in under the tables: each chair's backrest faces the viewer and its seat points toward its table, so a person sitting there would face the back wall; one chair at the left back table showing only its backrest above the main table, one chair at the right back table",
+      "each chair has four legs that stand on the floor directly under its seat, the two rear legs (nearer the viewer) longer on the picture than the two front legs; chairs are the same size as each other and smaller than the front chair because they are further away",
+      "no third chair; no chair stands behind the main table with its legs showing under it",
+      "under the main table only the floor and sunlight, plus the legs of the back row where they would be seen"
+    ],
+    "composition": "Everything outside the edited area stays exactly as in image 1. The back row sits in one consistent perspective with the main table: same vanishing direction, legs vertical, tops parallel to the main table's top.",
+    "avoid_extra": "Tables at different depths or heights; a chair facing the viewer with its seat toward us; legs that splay wider than the seat; legs that do not reach the floor; extra legs; floating furniture."
+  }
+}
