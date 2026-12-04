@@ -1,6 +1,6 @@
 {
  "version": 1,
- "week": "2026-10-19",
+ "week": "2026-11-23",
  "rooms": [
   {
    "id": 1,
@@ -643,9 +643,9 @@
    "untisLongname": null
   },
   {
-   "id": 100,
-   "ident": "r000000100",
-   "name": "Vorplatz Geb. B",
+   "id": 99,
+   "ident": "r000000099",
+   "name": "Vorplatz Geb. A",
    "seatsRegular": 0,
    "seatsExam": 0,
    "facilities": "",
@@ -773,16 +773,6 @@
    "untisLongname": null
   },
   {
-   "id": 139,
-   "ident": "r000000139",
-   "name": "B004 - Foyer",
-   "seatsRegular": 100,
-   "seatsExam": 100,
-   "facilities": "Foyer Erdgeschoß",
-   "bookable": false,
-   "untisLongname": null
-  },
-  {
    "id": 144,
    "ident": "r000000144",
    "name": "J212 - 3D Studio",
@@ -849,6 +839,16 @@
    "seatsRegular": 0,
    "seatsExam": 0,
    "facilities": "63qm Grafik Foto 2",
+   "bookable": false,
+   "untisLongname": null
+  },
+  {
+   "id": 154,
+   "ident": "r000000154",
+   "name": "J210",
+   "seatsRegular": 0,
+   "seatsExam": 0,
+   "facilities": "60qm Grafik Foto 1",
    "bookable": false,
    "untisLongname": null
   },
@@ -1103,6 +1103,16 @@
    "untisLongname": null
   },
   {
+   "id": 709,
+   "ident": "r000000709",
+   "name": "DEGG's Biomechaniklabor",
+   "seatsRegular": 0,
+   "seatsExam": 0,
+   "facilities": "",
+   "bookable": false,
+   "untisLongname": null
+  },
+  {
    "id": 710,
    "ident": "r000000710",
    "name": "Turnhalle Comenius dreifach",
@@ -1143,16 +1153,6 @@
    "untisLongname": null
   },
   {
-   "id": 717,
-   "ident": "r000000717",
-   "name": "Vorplatz Geb. J",
-   "seatsRegular": 0,
-   "seatsExam": 0,
-   "facilities": "",
-   "bookable": false,
-   "untisLongname": null
-  },
-  {
    "id": 724,
    "ident": "r000000724",
    "name": "EC.B 0.01",
@@ -1179,16 +1179,6 @@
    "seatsRegular": 48,
    "seatsExam": 24,
    "facilities": "Sendehörsaal",
-   "bookable": false,
-   "untisLongname": null
-  },
-  {
-   "id": 727,
-   "ident": "r000000727",
-   "name": "EC.B 0.13 (Chemielabor)",
-   "seatsRegular": 24,
-   "seatsExam": 12,
-   "facilities": "Chemielabor",
    "bookable": false,
    "untisLongname": null
   },
@@ -1453,29 +1443,9 @@
    "untisLongname": null
   },
   {
-   "id": 780,
-   "ident": "r000000780",
-   "name": "D016 - Baustofflabor",
-   "seatsRegular": 0,
-   "seatsExam": 0,
-   "facilities": "",
-   "bookable": false,
-   "untisLongname": null
-  },
-  {
    "id": 781,
    "ident": "r000000781",
    "name": "C008 - Labor",
-   "seatsRegular": 0,
-   "seatsExam": 0,
-   "facilities": "",
-   "bookable": false,
-   "untisLongname": null
-  },
-  {
-   "id": 782,
-   "ident": "r000000782",
-   "name": "Feriendorf Finsterau",
    "seatsRegular": 0,
    "seatsExam": 0,
    "facilities": "",
@@ -1583,6 +1553,16 @@
    "untisLongname": null
   },
   {
+   "id": 805,
+   "ident": "r000000805",
+   "name": "ITC 2: 3.18 (Besprechungsraum FuE)",
+   "seatsRegular": 12,
+   "seatsExam": 0,
+   "facilities": "Konferenzsystem",
+   "bookable": false,
+   "untisLongname": null
+  },
+  {
    "id": 806,
    "ident": "r000000806",
    "name": "SP 0.06 - Vorlesungssaal 2",
@@ -1607,6 +1587,16 @@
    "ident": "r000000814",
    "name": "GiB 3.03 (Co-Workingspace)",
    "seatsRegular": 15,
+   "seatsExam": 0,
+   "facilities": "",
+   "bookable": false,
+   "untisLongname": null
+  },
+  {
+   "id": 816,
+   "ident": "r000000816",
+   "name": "GiB 3.05 (Workshop)",
+   "seatsRegular": 0,
    "seatsExam": 0,
    "facilities": "",
    "bookable": false,
@@ -1653,9 +1643,9 @@
    "untisLongname": null
   },
   {
-   "id": 829,
-   "ident": "r000000829",
-   "name": "ITC 2+ 2.14 (Besprechungsraum)",
+   "id": 825,
+   "ident": "r000000825",
+   "name": "A209 - Vereinsraum",
    "seatsRegular": 0,
    "seatsExam": 0,
    "facilities": "",
@@ -1669,16 +1659,6 @@
    "seatsRegular": 0,
    "seatsExam": 0,
    "facilities": "Platzhalter",
-   "bookable": false,
-   "untisLongname": null
-  },
-  {
-   "id": 837,
-   "ident": "r000000837",
-   "name": "Begegnungsstätte (Pavillon Grünes Dach)",
-   "seatsRegular": 0,
-   "seatsExam": 0,
-   "facilities": "buchbar über die Poststelle",
    "bookable": false,
    "untisLongname": null
   },
@@ -1733,9 +1713,19 @@
    "untisLongname": null
   },
   {
+   "id": 878,
+   "ident": "r000000878",
+   "name": "A: Silentbox",
+   "seatsRegular": 2,
+   "seatsExam": 0,
+   "facilities": "",
+   "bookable": false,
+   "untisLongname": null
+  },
+  {
    "id": 883,
    "ident": "r000000883",
-   "name": "B 1.06",
+   "name": "Büro: B 1.06",
    "seatsRegular": 0,
    "seatsExam": 0,
    "facilities": "",
@@ -1745,7 +1735,7 @@
   {
    "id": 884,
    "ident": "r000000884",
-   "name": "B 1.13",
+   "name": "Büro: B 1.13",
    "seatsRegular": 0,
    "seatsExam": 0,
    "facilities": "",
@@ -1777,7 +1767,7 @@
    "ident": "r000000902",
    "name": "LA 25-0.01 Kleiner Hörsaal",
    "seatsRegular": 40,
-   "seatsExam": 0,
+   "seatsExam": 20,
    "facilities": "",
    "bookable": false,
    "untisLongname": null
@@ -1799,6 +1789,16 @@
    "seatsRegular": 8,
    "seatsExam": 0,
    "facilities": "8 EDV-Plätze",
+   "bookable": false,
+   "untisLongname": null
+  },
+  {
+   "id": 905,
+   "ident": "r000000905",
+   "name": "Extern",
+   "seatsRegular": 0,
+   "seatsExam": 0,
+   "facilities": "",
    "bookable": false,
    "untisLongname": null
   },
