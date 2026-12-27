@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
+import { Link } from 'react-router';
 import { Button, Sheet } from '../../components';
 import { ServiceError } from '../../data/identityApi';
 import type { Programme } from '../../data/identityApi';
@@ -217,6 +218,9 @@ export function SetupSheet({ open, onClose, onDone, quick = false }: SetupSheetP
           style={field}
         />
         {primary(t('Send Code', 'Code senden'), sendCode, !/\S+@\S+\.\S+/.test(email))}
+        <Link to="/profile/about" state={{ fromSignIn: true }} style={{ ...sub, color: 'var(--md-primary)', alignSelf: 'center', padding: 'var(--space-3)' }}>
+          {t('What is stored about you', 'Was über dich gespeichert wird')}
+        </Link>
       </>
     );
   } else if (step === 'code') {

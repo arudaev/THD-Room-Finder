@@ -2,9 +2,10 @@
  * Who runs the app, for the imprint. One place, so the notice and the
  * imprint cannot disagree.
  *
- * `address` is the maintainer's to fill in (#248): a postal address he is
- * willing to publish. Until it is set the imprint says that the postal
- * address is missing. `email` is the address he chose for contact.
+ * `address` comes from the deployment, never from this repository (#248):
+ * set VITE_OPERATOR_ADDRESS, with "|" between the lines. Until it is set the
+ * imprint says that the postal address is missing. `email` is the address
+ * the maintainer chose for contact.
  */
 export interface Operator {
   name: string;
@@ -21,9 +22,15 @@ export interface Operator {
   since: number;
 }
 
+/** "Street 1|94469 Town" as lines; null when nothing is set. */
+export function addressLines(value: string | undefined): string[] | null {
+  const lines = (value ?? '').split('|').map((line) => line.trim()).filter(Boolean);
+  return lines.length ? lines : null;
+}
+
 export const OPERATOR: Operator = {
   name: 'Alexander Rudaev',
-  address: null,
+  address: addressLines(import.meta.env.VITE_OPERATOR_ADDRESS),
   email: 'alex.rudaev@outlook.com',
   repository: 'https://github.com/arudaev/THD-Room-Finder',
   contributing: 'https://github.com/arudaev/THD-Room-Finder#contributing',

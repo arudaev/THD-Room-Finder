@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { AppBar } from '../../components';
 import { focusServiceConfigured } from '../../data/supabaseClient';
 import { useI18n } from '../../i18n';
@@ -16,7 +16,9 @@ import type { Operator } from './operator';
  * - visit counting: lib/analytics.ts (paths only, invite links replaced)
  * - the focus service: supabase/migrations (identity, session, history,
  *   saved rooms, study tables, gatherings); sign-in by email code
- * - deletion: Settings, Delete Profile
+ * - sign-in codes: Brevo sends the email (docs/development/environments.md)
+ * - deletion: Settings, Delete Profile (delete_identity removes the auth
+ *   user; every table that names the user cascades)
  * Change the text when one of those changes.
  */
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -59,6 +61,7 @@ export function LegalScreen({ operator = OPERATOR, signIn = focusServiceConfigur
   signIn?: boolean;
 }) {
   const navigate = useNavigate();
+  const { state } = useLocation();
   const { t, locale } = useI18n();
   const website = websiteIn(operator.website, locale);
 
@@ -67,7 +70,7 @@ export function LegalScreen({ operator = OPERATOR, signIn = focusServiceConfigur
       <AppBar
         mode="back" backLabel={t('Back', 'Zurück')}
         title={t('About and privacy', 'Über die App und Datenschutz')}
-        onBack={() => navigate('/profile/settings')}
+        onBack={() => (state?.fromSignIn ? navigate(-1) : navigate('/profile/settings'))}
         style={{ position: 'sticky', top: 0, zIndex: 10 }}
       />
       <Page style={{ gap: 'var(--space-8)', paddingBottom: 'var(--space-10)' }}>
@@ -140,8 +143,8 @@ export function LegalScreen({ operator = OPERATOR, signIn = focusServiceConfigur
             <>
               <Topic title={t('When you sign in', 'Wenn du dich anmeldest')}>
                 {t(
-                  'Signing in is optional and uses a code sent to your email address. The focus service, hosted at Supabase, then stores: your email address for signing in; your study profile (programme, intake year and term, and a display name if you set one); your focus sessions (room, start and end, and whether they are private or visible to your batch); the dates and minutes of your focus history, so the graph matches across your devices; your saved rooms, so they follow you too; and the study tables and gatherings you create or answer.',
-                  'Die Anmeldung ist freiwillig und nutzt einen Code, der an deine E-Mail-Adresse geht. Der Fokus-Dienst, betrieben bei Supabase, speichert dann: deine E-Mail-Adresse für die Anmeldung; dein Studienprofil (Studiengang, Startjahr und -semester und einen Anzeigenamen, falls du einen setzt); deine Fokus-Sitzungen (Raum, Beginn und Ende und ob sie privat oder für deinen Jahrgang sichtbar sind); Datum und Minuten deines Fokus-Verlaufs, damit er auf deinen Geräten gleich ist; deine gemerkten Räume, damit sie mitkommen; und die Lerntische und Treffen, die du anlegst oder beantwortest.',
+                  'Signing in is optional and uses a code sent to your email address. The email provider Brevo sends it and receives your address for that. The focus service, hosted at Supabase, then stores: your email address for signing in; your study profile (programme, intake year and term, and a display name if you set one); your focus sessions (room, start and end, and whether they are private or visible to your batch); the dates and minutes of your focus history, so the graph matches across your devices; your saved rooms, so they follow you too; and the study tables and gatherings you create or answer.',
+                  'Die Anmeldung ist freiwillig und nutzt einen Code, der an deine E-Mail-Adresse geht. Der E-Mail-Dienst Brevo verschickt ihn und erhält dafür deine Adresse. Der Fokus-Dienst, betrieben bei Supabase, speichert dann: deine E-Mail-Adresse für die Anmeldung; dein Studienprofil (Studiengang, Startjahr und -semester und einen Anzeigenamen, falls du einen setzt); deine Fokus-Sitzungen (Raum, Beginn und Ende und ob sie privat oder für deinen Jahrgang sichtbar sind); Datum und Minuten deines Fokus-Verlaufs, damit er auf deinen Geräten gleich ist; deine gemerkten Räume, damit sie mitkommen; und die Lerntische und Treffen, die du anlegst oder beantwortest.',
                 )}
               </Topic>
               <Topic title={t('What others see', 'Was andere sehen')}>
@@ -152,8 +155,8 @@ export function LegalScreen({ operator = OPERATOR, signIn = focusServiceConfigur
               </Topic>
               <Topic title={t('Deleting your data', 'Deine Daten löschen')}>
                 {t(
-                  'Settings, Delete Profile ends your sessions and removes your study profile and the synced history from the focus service. Clear history removes the history on this device and, when signed in, the synced copy. Data kept only on the device goes when you clear the site data or uninstall the app.',
-                  'Einstellungen, Profil löschen beendet deine Sitzungen und entfernt dein Studienprofil und den synchronisierten Verlauf aus dem Fokus-Dienst. Verlauf löschen entfernt den Verlauf auf diesem Gerät und, wenn du angemeldet bist, die synchronisierte Kopie. Was nur auf dem Gerät liegt, verschwindet, wenn du die Website-Daten löschst oder die App deinstallierst.',
+                  'Settings, Delete Profile ends your sessions and removes your whole account from the focus service: your email address, study profile, synced history and saved rooms, and the study tables, gatherings and answers you added. Your focus history on this device stays. Clear history removes the history on this device and, when signed in, the synced copy. Data kept only on the device goes when you clear the site data or uninstall the app.',
+                  'Einstellungen, Profil löschen beendet deine Sitzungen und entfernt dein ganzes Konto aus dem Fokus-Dienst: deine E-Mail-Adresse, dein Studienprofil, den synchronisierten Verlauf und deine gemerkten Räume sowie die Lerntische, Treffen und Antworten, die du angelegt hast. Dein Fokus-Verlauf auf diesem Gerät bleibt. Verlauf löschen entfernt den Verlauf auf diesem Gerät und, wenn du angemeldet bist, die synchronisierte Kopie. Was nur auf dem Gerät liegt, verschwindet, wenn du die Website-Daten löschst oder die App deinstallierst.',
                 )}
               </Topic>
             </>
