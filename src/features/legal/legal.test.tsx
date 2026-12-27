@@ -6,6 +6,7 @@ import { MemoryRouter } from 'react-router';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { I18nProvider } from '../../i18n';
 import { LegalScreen } from './LegalScreen';
+import { addressLines } from './operator';
 import type { Operator } from './operator';
 
 let container: HTMLDivElement;
@@ -62,6 +63,24 @@ describe('about, privacy and imprint', () => {
     await render(<LegalScreen signIn />);
     expect(container.textContent).toContain('When you sign in');
     expect(container.textContent).toContain('Deleting your data');
+  });
+
+  it('names who sends the code and says that deletion covers the whole account', async () => {
+    await render(<LegalScreen signIn />);
+    expect(container.textContent).toContain('Brevo');
+    expect(container.textContent).toContain('removes your whole account');
+    localStorage.setItem('thd_locale', 'de');
+    await act(async () => root.unmount());
+    root = createRoot(container);
+    await render(<LegalScreen signIn />);
+    expect(container.textContent).toContain('Der E-Mail-Dienst Brevo');
+    expect(container.textContent).toContain('entfernt dein ganzes Konto');
+  });
+
+  it('reads the postal address from one deployment setting', () => {
+    expect(addressLines('Beispielweg 1 | 94469 Deggendorf')).toEqual(['Beispielweg 1', '94469 Deggendorf']);
+    expect(addressLines(undefined)).toBeNull();
+    expect(addressLines(' ')).toBeNull();
   });
 
   it("shows the operator's address and email in the imprint when they are set", async () => {
