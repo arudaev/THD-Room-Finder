@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>THD Room Finder</title>
+<style>
+  :root { color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) {
+    .page { background: #121317 !important; }
+    .card { background: #1D1E24 !important; }
+    .text { color: #E4E2E6 !important; }
+    .muted { color: #C4C6D0 !important; }
+    .brand { color: #A6C8FF !important; }
+    .code { background: #004787 !important; color: #D3E4FF !important; }
+    .line { border-color: #44464F !important; }
+  }
+</style>
+</head>
+<body class="page" style="margin:0; padding:0; background:#F4F6FA;">
+<div style="display:none; max-height:0; overflow:hidden;">Valid for 10 minutes · 10 Minuten gültig</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="page" style="background:#F4F6FA;">
+<tr><td align="center" style="padding:24px 12px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="card" style="max-width:440px; background:#FFFFFF; border-radius:16px; font-family:Roboto,'Segoe UI',Helvetica,Arial,sans-serif;">
+  <tr><td class="brand" style="padding:28px 24px 0; color:#1565C0; font-size:16px; line-height:24px; font-weight:700;">THD Room Finder</td></tr>
+  <tr><td class="text" style="padding:16px 24px 0; color:#1C1B1F; font-size:22px; line-height:30px;">Your sign-in code<br><span lang="de">Dein Anmeldecode</span></td></tr>
+  <tr><td style="padding:20px 24px 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td align="center" class="code" style="padding:18px 8px; background:#D3E4FF; color:#001C3B; border-radius:12px; font-family:'Roboto Mono',Consolas,Menlo,monospace; font-size:32px; line-height:40px; letter-spacing:4px; font-weight:700;">{{ .Token }}</td></tr>
+    </table>
+  </td></tr>
+  <tr><td class="text" style="padding:20px 24px 0; color:#1C1B1F; font-size:16px; line-height:24px;">Type it into the app within 10 minutes. If you have more than one email from us, use the newest.</td></tr>
+  <tr><td class="text" lang="de" style="padding:12px 24px 0; color:#1C1B1F; font-size:16px; line-height:24px;">Gib ihn innerhalb von 10 Minuten in der App ein. Wenn du mehrere E-Mails von uns hast, nimm die neueste.</td></tr>
+  <tr><td style="padding:20px 24px 0;"><div class="line" style="border-top:1px solid #C4C6D0; font-size:0; line-height:0;">&nbsp;</div></td></tr>
+  <tr><td class="muted" style="padding:14px 24px 28px; color:#44464F; font-size:13px; line-height:20px;">Didn't ask for a code? Ignore this email.<br><span lang="de">Keinen Code angefordert? Ignoriere diese E-Mail.</span><br><br>A student project, not an official THD service.<br><span lang="de">Ein Studierendenprojekt, kein offizielles Angebot der THD.</span></td></tr>
+  </table>
+</td></tr>
+</table>
+</body>
+</html>
