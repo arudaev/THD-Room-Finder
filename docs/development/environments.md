@@ -72,11 +72,13 @@ keeps its project ref outside the repo.
 
   | Template | When Supabase sends it | Source |
   |---|---|---|
-  | Confirm signup | The first sign-in of an address (Confirm email is on) | `supabase/templates/confirmation.html` |
-  | Magic Link | Every later sign-in | `supabase/templates/magic_link.html` |
+  | Confirm signup | The first sign-in of an address (Confirm email is on) | `supabase/templates/sign_in_code.html` |
+  | Magic Link | Every later sign-in | the same file |
 
-  Subject for both: `Your THD Room Finder code · Dein Code`. Locally,
-  `supabase/config.toml` wires the same files, so Inbucket shows what
+  Subject for both: `{{ .Token }} · Your THD Room Finder code · Dein Code`,
+  so two emails can be told apart and the code shows in the notification.
+  The email carries no link and no image: mail filters look at both. Locally,
+  `supabase/config.toml` wires the same file, so Inbucket shows what
   students get.
 
 ## Run Supabase locally

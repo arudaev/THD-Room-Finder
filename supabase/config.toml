@@ -253,14 +253,14 @@ otp_expiry = 600
 
 # Sign-in sends a 6-digit code, not a link (D2 setup: "No password.").
 [auth.email.template.magic_link]
-subject = "Your THD Room Finder code · Dein Code"
-content_path = "./supabase/templates/magic_link.html"
+subject = "{{ .Token }} · Your THD Room Finder code · Dein Code"
+content_path = "./supabase/templates/sign_in_code.html"
 
 # A first sign-in sends the signup confirmation instead of the magic link,
 # so it carries the same code.
 [auth.email.template.confirmation]
-subject = "Your THD Room Finder code · Dein Code"
-content_path = "./supabase/templates/confirmation.html"
+subject = "{{ .Token }} · Your THD Room Finder code · Dein Code"
+content_path = "./supabase/templates/sign_in_code.html"
 
 # Uncomment to customize email template
 # [auth.email.template.invite]
