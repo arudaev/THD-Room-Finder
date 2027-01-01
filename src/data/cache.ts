@@ -57,11 +57,25 @@ export function keysWith(prefix: string): string[] {
   }
 }
 
-export function write<T>(key: string, data: T): void {
+/** Deletes the keys under `prefix` that `keep` doesn't want. */
+export function dropKeys(prefix: string, keep: (key: string) => boolean): void {
+  const s = store();
+  if (!s) return;
+  for (const key of keysWith(prefix)) {
+    try {
+      if (!keep(key)) s.removeItem(key);
+    } catch {
+      return;
+    }
+  }
+}
+
+/** Saves `data`, dated `at` (ms): now, or when a shared copy was made. */
+export function write<T>(key: string, data: T, at: number = Date.now()): void {
   const s = store();
   if (!s) return;
   try {
-    s.setItem(key, JSON.stringify({ timestamp: Date.now(), data } satisfies Envelope<T>));
+    s.setItem(key, JSON.stringify({ timestamp: at, data } satisfies Envelope<T>));
   } catch {
     // Quota exceeded — ignore; the network value was already returned.
   }

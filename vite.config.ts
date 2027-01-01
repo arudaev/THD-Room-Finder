@@ -105,8 +105,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // App shell is precached; THabella data is network-first with a
-        // short cache so the app still opens (with last data) offline.
+        // App shell is precached. Timetable answers are not cached here:
+        // thabellaClient keeps them with their date, and a copy from the
+        // worker would look like a new answer.
         // Session sounds (ADR 0012) too, so focus at home sounds offline.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,mp3}'],
         // The about pages are for visitors and crawlers, always fresh from the network.
@@ -122,17 +123,6 @@ export default defineConfig({
           /^\/api\//,
           /^\/about(\/|\?|$)/,
           /^\/(robots\.txt|sitemap\.xml|llms\.txt)(\?|$)/,
-        ],
-        runtimeCaching: [
-          {
-            urlPattern: ({ url }) => url.pathname.startsWith('/api/'),
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'thabella-api',
-              networkTimeoutSeconds: 6,
-              expiration: { maxEntries: 32, maxAgeSeconds: 60 * 60 * 24 },
-            },
-          },
         ],
       },
     }),
