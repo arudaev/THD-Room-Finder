@@ -10,13 +10,15 @@ import { useI18n } from '../../i18n';
 import type { Translate } from '../../i18n';
 import { useWindowClass } from '../../lib/useWindowClass';
 import { Radio } from '../shared/Radio';
+import { CODE_LIFETIME_MS, CODE_SENDER, readPendingCode, RESEND_AFTER_MS, writePendingCode } from './pendingCode';
 import { useStudyProfile } from './StudyProfileContext';
 
 /**
  * Study profile setup (D2): one question per step, a bottom sheet on phones
  * and a 480 px dialog from tablet up. Email → code → programme → intake →
  * optional name → what others see. A returning student whose profile already
- * exists is done after the code. Signed-in students editing their profile
+ * exists is done after the code. While a code is on its way the sheet opens at
+ * the code, also after a reload (pendingCode.ts). Signed-in students editing their profile
  * start at the programme. "Not listed" keeps the student Private-only.
  * `quick` is the study table path (ADR 0007): email → code → first name,
  * saved as a Private profile without a programme; programme and batch can
@@ -50,7 +52,7 @@ const field: CSSProperties = {
 function errorText(code: string, t: Translate): string {
   switch (code) {
     case 'code_expired':
-      return t("That code didn't work or has expired. Check it, or send a new one.", 'Der Code passt nicht oder ist abgelaufen. Prüfe ihn oder fordere einen neuen an.');
+      return t("That code didn't work or has expired. Use the code from the newest email.", 'Der Code passt nicht oder ist abgelaufen. Nimm den Code aus der neuesten E-Mail.');
     case 'rate_limited':
       return t('Too many codes in a short time. Wait a minute and try again.', 'Zu viele Codes in kurzer Zeit. Warte eine Minute und versuche es erneut.');
     case 'network':
@@ -80,6 +82,8 @@ export function SetupSheet({ open, onClose, onDone, quick = false }: SetupSheetP
   const [step, setStep] = useState<Step>('email');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
+  const [sentAt, setSentAt] = useState(0);
+  const [clock, setClock] = useState(() => Date.now());
   const [query, setQuery] = useState('');
   const [programme, setProgramme] = useState<Programme | null | 'other'>(null);
   const [intake, setIntake] = useState<Intake | null>(null);
@@ -93,7 +97,12 @@ export function SetupSheet({ open, onClose, onDone, quick = false }: SetupSheetP
   useEffect(() => {
     if (!open) return;
     const id = profile.identity;
-    setStep(signedIn ? (quick ? 'name' : 'programme') : 'email');
+    const pending = signedIn ? null : readPendingCode();
+    if (pending) {
+      setEmail(pending.email);
+      setSentAt(pending.sentAt);
+    }
+    setStep(signedIn ? (quick ? 'name' : 'programme') : pending ? 'code' : 'email');
     setCode('');
     setQuery('');
     setError('');
@@ -103,6 +112,16 @@ export function SetupSheet({ open, onClose, onDone, quick = false }: SetupSheetP
     setVisibility(id?.defaultVisibility ?? 'private');
     // Only on open; later profile updates must not reset the steps.
   }, [open]);
+
+  // Counts down to the next resend, and keeps the time left on the code true.
+  useEffect(() => {
+    if (!open || step !== 'code') return;
+    setClock(Date.now());
+    const id = window.setInterval(() => setClock(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, [open, step, sentAt]);
+  const resendIn = Math.max(0, Math.ceil((sentAt + RESEND_AFTER_MS - clock) / 1000));
+  const minutesLeft = Math.min(10, Math.max(0, Math.ceil((sentAt + CODE_LIFETIME_MS - clock) / 60_000)));
 
   // Focus moves to the step title on every step (D2).
   const heading = useRef<HTMLHeadingElement>(null);
@@ -138,13 +157,18 @@ export function SetupSheet({ open, onClose, onDone, quick = false }: SetupSheetP
 
   const sendCode = () =>
     run(async () => {
-      await profile.api!.sendCode(email.trim());
+      const address = email.trim();
+      await profile.api!.sendCode(address);
+      const now = Date.now();
+      writePendingCode({ email: address, sentAt: now });
+      setSentAt(now);
       setCode('');
       go('code');
     });
   const verify = () =>
     run(async () => {
       await profile.api!.verifyCode(email.trim(), code.trim());
+      writePendingCode(null);
       // A returning student already has a profile on the service: it is now
       // loaded on this device, so there is nothing left to ask.
       if (await profile.refresh()) {
@@ -226,7 +250,11 @@ export function SetupSheet({ open, onClose, onDone, quick = false }: SetupSheetP
   } else if (step === 'code') {
     body = (
       <>
-        <p style={sub}>{t(`Sent to ${email}. It expires in 10 minutes.`, `Gesendet an ${email}. Er läuft in 10 Minuten ab.`)}</p>
+        <p style={sub}>
+          {minutesLeft > 0
+            ? t(`Sent to ${email}. Works for ${minutesLeft} more min.`, `Gesendet an ${email}. Noch ${minutesLeft} Min. gültig.`)
+            : t('This code has expired. Send a new one.', 'Dieser Code ist abgelaufen. Fordere einen neuen an.')}
+        </p>
         <input
           inputMode="numeric"
           autoComplete="one-time-code"
@@ -238,8 +266,16 @@ export function SetupSheet({ open, onClose, onDone, quick = false }: SetupSheetP
           style={{ ...field, fontFamily: 'var(--font-mono)', letterSpacing: '0.3em', fontSize: 24 }}
         />
         {primary(t('Continue', 'Weiter'), verify, code.length < 6)}
-        <Button variant="text" disabled={busy} onClick={sendCode} style={{ width: '100%' }}>
-          {t('Resend Code', 'Code erneut senden')}
+        <p style={sub}>
+          {t(
+            `Nothing yet? It can take a few minutes. Look in junk for ${CODE_SENDER}. If you get two emails, use the newest.`,
+            `Noch nichts da? Es kann ein paar Minuten dauern. Schau im Spam-Ordner nach ${CODE_SENDER}. Bei zwei E-Mails gilt die neueste.`,
+          )}
+        </p>
+        <Button variant="text" disabled={busy || resendIn > 0} onClick={sendCode} style={{ width: '100%' }}>
+          {resendIn > 0
+            ? t(`Resend Code in ${resendIn} s`, `Code erneut senden in ${resendIn} s`)
+            : t('Resend Code', 'Code erneut senden')}
         </Button>
       </>
     );
