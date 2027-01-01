@@ -11,6 +11,66 @@
 </p>
 
 <p align="center">
+  A student project, not an official THD service.
+</p>
+
+---
+
+## Get the App
+
+- **Use it now:** [thd-room-finder.vercel.app](https://thd-room-finder.vercel.app/) – no install needed, or "Add to Home Screen" for the PWA
+- **Android APK:** [download the latest](https://thd-room-finder.vercel.app/api/download) ([all releases](https://github.com/arudaev/THD-Room-Finder/releases)) – sideload on Android 5.1+
+- **Landing page:** [English](https://thd-room-finder.vercel.app/about/) · [Deutsch](https://thd-room-finder.vercel.app/about/de/), mirrored at [arudaev.github.io/THD-Room-Finder](https://arudaev.github.io/THD-Room-Finder/) and [/de/](https://arudaev.github.io/THD-Room-Finder/de/)
+
+---
+
+## What it can do
+
+You need a place to study, and every lecture hall looks taken. This app knows THD's timetable, so it can tell you which rooms are empty, and for how long.
+
+<p align="center">
+  <img src="docs/assets/readme/rooms.webp" alt="The room list: 34 rooms free right now, each with the time it stays free" width="30%">
+  <img src="docs/assets/readme/campus.webp" alt="The campus map: buildings with free rooms are coloured green" width="30%">
+  <img src="docs/assets/readme/focus.webp" alt="A focus session at home: block 1 of 6 with 24 minutes and 58 seconds left" width="30%">
+</p>
+
+**Find a room**
+
+- See which rooms are free right now. The ones that stay free longest come first.
+- Look at the campus map to see which buildings have free rooms.
+- Search for a room by its number, or by what's in it, such as a projector.
+- Save the rooms you like, and see at a glance whether they're free.
+
+**Plan ahead**
+
+- Pick another day or time, and see what will be free then.
+- Before the doors open, see which rooms will be free when they do.
+
+**Focus**
+
+- Start a timer with study blocks and breaks, in a free room or at home. A sound tells you when a break starts and ends.
+- See how much you've studied this semester, and share it if you like.
+
+**Study with others**
+
+- Set up a study table in a free room, and send your friends one link.
+- Show your classmates that you're studying, so they can join you. Otherwise, others only see that someone is in the room.
+- Find get-togethers by student groups, and say that you're coming.
+
+**When the timetable is down**
+
+- The app tells you when it can't check which rooms are free. It doesn't guess.
+- You can still look up rooms and start a focus session.
+
+Finding a room needs no account. You only sign in, with a code sent by email, to study with others or to keep your study time on several devices. The app works in English and German, on a phone or a computer.
+
+A free room isn't a booking: if a class comes in, the class has priority. Some rooms may be locked, and the app marks those.
+
+---
+
+## Overview
+
+<p align="center">
   <a href="https://vitejs.dev">
     <img src="https://img.shields.io/badge/Vite-React_18-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite + React">
   </a>
@@ -27,18 +87,6 @@
     <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="GPL-3.0">
   </a>
 </p>
-
----
-
-## Get the App
-
-- **Use it now:** [thd-room-finder.vercel.app](https://thd-room-finder.vercel.app/) – no install needed, or "Add to Home Screen" for the PWA
-- **Android APK:** [download the latest](https://thd-room-finder.vercel.app/api/download) ([all releases](https://github.com/arudaev/THD-Room-Finder/releases)) – sideload on Android 5.1+
-- **Landing page:** [English](https://thd-room-finder.vercel.app/about/) · [Deutsch](https://thd-room-finder.vercel.app/about/de/), mirrored at [arudaev.github.io/THD-Room-Finder](https://arudaev.github.io/THD-Room-Finder/) and [/de/](https://arudaev.github.io/THD-Room-Finder/de/)
-
----
-
-## Overview
 
 THD Room Finder queries THD's public scheduling system
 [THabella](https://thabella.th-deg.de) and cross-references occupied rooms
