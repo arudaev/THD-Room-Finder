@@ -18,8 +18,9 @@ import { Capacitor, CapacitorHttp } from '@capacitor/core';
 import type { PeriodDto, RoomDto } from './dto';
 import type { Room, ScheduledEvent } from '../domain/models';
 import { toEvents, toRooms } from './mappers';
+import { academicBreak } from '../../shared/campusCalendar.js';
 import { mondayOf, teachingRoomIdents, weekDates } from '../domain/teachingRooms';
-import { keysWith, readDated, readFresh, write } from './cache';
+import { dropKeys, keysWith, readDated, readFresh, write } from './cache';
 import { REQUEST_TIMEOUT_MS, timedFetch } from './net';
 import fallback from './fallbackRooms.json';
 
@@ -30,6 +31,10 @@ const API_BASE = '';
 const ROOMS_TTL_MS = 24 * 60 * 60 * 1000;
 const EVENTS_TTL_MS = 5 * 60 * 1000;
 const TEACHING_TTL_MS = 24 * 60 * 60 * 1000;
+/** The proxy's shared copy is at most this old while THabella answers
+ *  (s-maxage + stale-while-revalidate in api/periods.js). An older one is
+ *  the last good copy of an outage. */
+const SHARED_COPY_MS = 6 * 60 * 1000;
 
 const ROOMS_KEY = 'thd_rooms';
 const EVENTS_PREFIX = 'thd_events_';
@@ -52,13 +57,11 @@ export interface TeachingSet extends Loaded<Set<string>> {
   week: string;
 }
 
-/** THabella date format: "YYYY-MM-DD HH:mm" (local). */
+/** THabella date format: "YYYY-MM-DD HH:mm". It answers with the whole day
+ *  whatever the time, so everyone asks for noon: one address per day, which
+ *  the proxy's cache can share between students. */
 export function toSqlDate(date: Date): string {
-  const p = (n: number) => String(n).padStart(2, '0');
-  return (
-    `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())} ` +
-    `${p(date.getHours())}:${p(date.getMinutes())}`
-  );
+  return `${dateKey(date)} 12:00`;
 }
 
 function dateKey(date: Date): string {
@@ -87,6 +90,16 @@ export function validPeriods(data: unknown): PeriodDto[] | null {
   return data.filter((p): p is PeriodDto => isObject(p) && typeof p.startDateTime === 'string');
 }
 
+/** True when a day's answer can't be right: a Monday to Friday outside the
+ *  holidays without one booked room. An empty day would show every room as
+ *  free, so it counts as no answer: an outage that replies politely, or
+ *  fields THabella has renamed. */
+function isImplausiblyEmpty(periods: PeriodDto[], day: string): boolean {
+  if (toEvents(periods).some((e) => e.durationMinutes > 0)) return false;
+  const weekday = new Date(`${day}T12:00`).getDay();
+  return weekday >= 1 && weekday <= 5 && academicBreak(day) === null;
+}
+
 const validIdents = (data: unknown): string[] | null =>
   Array.isArray(data) && data.length > 0 && data.every((x) => typeof x === 'string') ? (data as string[]) : null;
 
@@ -106,7 +119,14 @@ function once<T>(key: string, run: () => Promise<T>): Promise<T> {
   return p;
 }
 
-async function post(path: string, body: unknown, proxy: string): Promise<unknown> {
+/** An answer and when THabella gave it: the proxy's cache says how old its
+ *  copy is (`Age`, in seconds). */
+interface Answer {
+  data: unknown;
+  at: number;
+}
+
+async function post(path: string, body: unknown, proxy: string): Promise<Answer> {
   if (Capacitor.isNativePlatform()) {
     const res = await CapacitorHttp.post({
       url: `${THABELLA}${path}`,
@@ -116,27 +136,28 @@ async function post(path: string, body: unknown, proxy: string): Promise<unknown
       readTimeout: REQUEST_TIMEOUT_MS,
     });
     if (res.status < 200 || res.status >= 300) throw new Error(`THabella HTTP ${res.status}`);
-    return res.data;
+    return { data: res.data, at: Date.now() };
   }
   const res = await request(`${API_BASE}${proxy}`);
   if (!res.ok) throw new Error(`THabella HTTP ${res.status}`);
-  return res.json();
+  const age = Number(res.headers.get('age')) || 0;
+  return { data: await res.json(), at: Date.now() - age * 1000 };
 }
 
 async function rawRooms(): Promise<RoomDto[]> {
-  const data = await once('rooms', () => post('/room/findRooms', {}, '/api/rooms'));
+  const { data } = await once('rooms', () => post('/room/findRooms', {}, '/api/rooms'));
   const rooms = validRooms(data);
   if (!rooms) throw new Error('THabella sent no rooms');
   return rooms;
 }
 
-async function rawPeriods(sqlDate: string): Promise<PeriodDto[]> {
-  const data = await once(`periods ${sqlDate}`, () =>
+async function rawPeriods(sqlDate: string): Promise<{ periods: PeriodDto[]; at: number }> {
+  const { data, at } = await once(`periods ${sqlDate}`, () =>
     post(`/period/findByDate/${encodeURIComponent(sqlDate)}`, { sqlDate }, `/api/periods?date=${encodeURIComponent(sqlDate)}`),
   );
   const periods = validPeriods(data);
-  if (!periods) throw new Error('THabella sent no timetable');
-  return periods;
+  if (!periods || isImplausiblyEmpty(periods, sqlDate.slice(0, 10))) throw new Error('THabella sent no timetable');
+  return { periods, at };
 }
 
 // ── Rooms ───────────────────────────────────────────────────────
@@ -179,6 +200,14 @@ export function cachedEvents(date: Date): Loaded<ScheduledEvent[]> | null {
   return cached && periods ? { data: toEvents(periods), source: 'cache', at: cached.at } : null;
 }
 
+/** Forgets the timetables of earlier weeks. A day is about 220 KB; Chrome and
+ *  Edge refuse the 24th. From then on no new timetable could be saved, and
+ *  saved rooms and sessions would share the few KB that are left. */
+export function forgetPastDays(now: Date = new Date()): void {
+  const first = EVENTS_PREFIX + dateKey(mondayOf(now));
+  dropKeys(EVENTS_PREFIX, (key) => key >= first);
+}
+
 /** All events on the calendar day of `date` (one THabella query). Throws
  *  when that day is unknown: no answer now and none saved for that day. */
 export async function loadEvents(date: Date): Promise<Loaded<ScheduledEvent[]>> {
@@ -187,9 +216,9 @@ export async function loadEvents(date: Date): Promise<Loaded<ScheduledEvent[]>> 
   const freshPeriods = fresh ? validPeriods(fresh) : null;
   if (freshPeriods) return { data: toEvents(freshPeriods), source: 'cache', at: readDated(key)?.at ?? new Date() };
   try {
-    const dtos = await rawPeriods(toSqlDate(date));
-    write(key, dtos);
-    return { data: toEvents(dtos), source: 'live', at: new Date() };
+    const { periods, at } = await rawPeriods(toSqlDate(date));
+    write(key, periods, at);
+    return { data: toEvents(periods), source: Date.now() - at > SHARED_COPY_MS ? 'cache' : 'live', at: new Date(at) };
   } catch (err) {
     const cached = cachedEvents(date);
     if (cached) return cached;

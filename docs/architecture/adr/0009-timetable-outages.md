@@ -59,7 +59,13 @@ shortens the plan. The plan is never extended or restarted.
 ### 5. Bounded, quiet retries
 
 The proxies give up after 8 s and answer 504/502 with `no-store`, so an outage
-is never cached by the CDN; anything but a JSON array is a 502. The client
+is never cached by the CDN; anything but a JSON array is a 502. The client also
+refuses a teaching day without a single booked room. Instead of an error, the
+CDN goes on serving the last good answer for up to a day (`stale-if-error`).
+All clients ask for a day under one address, so that copy is shared, also with
+someone who opens the app for the first time. The client reads the copy's age
+and treats one older than six minutes as an earlier copy with its time, never
+as live. Timetables of earlier weeks are deleted when the app starts. The client
 asks once per URL at a time and retries after 30 s, 1, 2 and 5 minutes, and
 on `online`.
 

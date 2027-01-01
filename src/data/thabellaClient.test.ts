@@ -3,6 +3,7 @@ import {
   bundledRooms,
   cachedRooms,
   cachedTeaching,
+  forgetPastDays,
   getRooms,
   getTeachingRoomIdents,
   loadEvents,
@@ -14,13 +15,13 @@ const ROOM = { id: 1, ident: 'r1', name: 'E212 - Seminarraum' };
 const period = (day: string, ident: string) => ({ id: 7, startDateTime: `${day} 10:00`, duration: 90, room_ident: { [ident]: 'x' } });
 
 /** Answers by URL; anything not listed fails like an outage (504). */
-function serve(routes: Record<string, unknown>) {
+function serve(routes: Record<string, unknown>, ageSeconds?: number) {
   const calls: string[] = [];
   vi.stubGlobal('fetch', async (url: string) => {
     calls.push(url);
     const key = Object.keys(routes).find((k) => url.includes(k));
     if (!key) return new Response('{"error":"upstream timeout"}', { status: 504 });
-    return new Response(JSON.stringify(routes[key]), { status: 200 });
+    return new Response(JSON.stringify(routes[key]), { status: 200, headers: ageSeconds ? { Age: String(ageSeconds) } : {} });
   });
   return calls;
 }
@@ -92,9 +93,60 @@ describe('events', () => {
   });
 
   it('asks THabella once for the same day at the same time', async () => {
-    const calls = serve({ '/api/periods': [] });
+    const calls = serve({ '/api/periods': [period('2026-10-22', 'r1')] });
     await Promise.all([loadEvents(new Date()), loadEvents(new Date())]);
     expect(calls).toHaveLength(1);
+  });
+
+  it('asks for the same address at any minute of a day, so students share the cached answer', async () => {
+    const calls = serve({ '/api/periods': [period('2026-10-22', 'r1')] });
+    await loadEvents(new Date(2026, 9, 22, 9, 45));
+    localStorage.clear();
+    await loadEvents(new Date(2026, 9, 22, 16, 3));
+    expect(new Set(calls).size).toBe(1);
+  });
+
+  it('dates a shared copy by its age, and calls it live while THabella answers', async () => {
+    serve({ '/api/periods': [period('2026-10-22', 'r1')] }, 240);
+    const events = await loadEvents(new Date());
+    expect(events.source).toBe('live');
+    expect(events.at?.getTime()).toBe(Date.now() - 240_000);
+  });
+
+  it('calls the last good copy of an outage an older copy, also on a first visit', async () => {
+    serve({ '/api/periods': [period('2026-10-22', 'r1')] }, 2 * 3600);
+    const events = await loadEvents(new Date());
+    expect(events.source).toBe('cache');
+    expect(events.at?.getTime()).toBe(Date.now() - 2 * 3600_000);
+    expect(events.data).toHaveLength(1);
+  });
+
+  it('takes a teaching day without one booked room as no answer, never as all rooms free', async () => {
+    const renamed = [{ id: 1, start: '2026-10-22 10:00', rooms: { r1: 'x' } }, { id: 2, startDateTime: '2026-10-22 10:00', roomMap: { r1: 'x' } }];
+    for (const answer of [[], renamed]) {
+      serve({ '/api/periods': answer });
+      await expect(loadEvents(new Date())).rejects.toThrow();
+    }
+    expect(localStorage.length).toBe(0);
+  });
+
+  it('believes an empty Saturday and an empty day in the Christmas break', async () => {
+    serve({ '/api/periods': [] });
+    for (const day of [new Date(2026, 9, 24), new Date(2026, 11, 28)]) expect((await loadEvents(day)).data).toEqual([]);
+  });
+
+  it("forgets earlier weeks' timetables and nothing else", () => {
+    for (const day of ['2026-09-30', '2026-10-16', '2026-10-19', '2026-10-22', '2026-11-02']) save(`thd_events_${day}`, [], 0);
+    save('thd_favorites', ['r1'], 0);
+    save('thd_teaching_2026-10-12', ['r1'], 0);
+    forgetPastDays();
+    expect(Object.keys(localStorage).sort()).toEqual([
+      'thd_events_2026-10-19',
+      'thd_events_2026-10-22',
+      'thd_events_2026-11-02',
+      'thd_favorites',
+      'thd_teaching_2026-10-12',
+    ]);
   });
 });
 

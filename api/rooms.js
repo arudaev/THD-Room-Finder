@@ -7,7 +7,7 @@ export default async function handler(req, res) {
 
   const { status, body } = await thabella('/room/findRooms', {});
   // Only good answers are cached; an outage is never served for a day.
-  if (status === 200) res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=3600');
+  if (status === 200) res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=3600, stale-if-error=86400');
   else res.setHeader('Cache-Control', 'no-store');
   return res.status(status).json(body);
 }

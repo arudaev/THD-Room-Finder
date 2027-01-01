@@ -11,7 +11,9 @@ export default async function handler(req, res) {
   }
 
   const { status, body } = await thabella(`/period/findByDate/${encodeURIComponent(date)}`, { sqlDate: date });
-  if (status === 200) res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=60');
+  // While THabella is down the CDN keeps the last good answer for a day. The
+  // app reads its age and shows it as an older copy (thabellaClient.ts).
+  if (status === 200) res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=60, stale-if-error=86400');
   else res.setHeader('Cache-Control', 'no-store');
   return res.status(status).json(body);
 }
